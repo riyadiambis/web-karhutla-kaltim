@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="css/gaya.css?v=9">
 <link rel="stylesheet" href="css/artikel.css">
-<link rel="stylesheet" href="css/tema.css?v=19">
+<link rel="stylesheet" href="css/tema.css?v=21">
 </head>
 <body class="hal-detail" data-data="cara_kerja contoh_hitung">
 <nav class="menu" aria-label="Menu utama">
@@ -132,9 +132,8 @@
         <p>FWI dan kerawanan lokasi masing-masing dibagi menjadi rendah, sedang, dan tinggi.</p>
         <details class="lanjut" style="margin: 12px 0 16px;">
           <summary>Detail teknis: dari mana batasnya</summary>
-          <div style="padding-top: 8px;"><p>Batas diambil dari persentil data Maret 2019 sampai Desember 2022. FWI dihitung dalam bentuk ln(1 + FWI) karena nilainya menumpuk di angka kecil, sehingga garisnya melengkung pada grafik. Batas atas memakai P99 supaya hari yang paling berbahaya tetap memperoleh skor yang berbeda. Semua batas dikunci tetap.</p></div>
+          <div style="padding-top: 8px;"><p>Batas diambil dari persentil data Maret 2019 sampai Desember 2022. FWI dihitung dalam bentuk ln(1 + FWI) karena nilainya menumpuk di angka kecil, sehingga garisnya melengkung pada grafik. Batas atas memakai P99 supaya hari yang paling berbahaya tetap memperoleh skor yang berbeda. Semua batas dikunci tetap.</p><div data-isi="batas"></div></div>
         </details>
-        <div data-isi="batas"></div>
         <div class="grid-mf" style="margin-top: 16px;">
           <div class="kartu-grafik"><h3>Fire Weather Index</h3><div class="grafik" data-grafik="mf-fwi"></div></div>
           <div class="kartu-grafik"><h3>Kerawanan lokasi</h3><div class="grafik" data-grafik="mf-lokasi"></div></div>
@@ -148,7 +147,6 @@
           </div>
         </div>
         <p>Pada batas kelas BMKG, FWI 6,4 dan 6,6 masuk kelas yang berbeda, padahal bedanya hanya 0,2.</p>
-        <div data-isi="kenapa"></div>
         <div class="grafik" data-grafik="kaku" style="margin-top: 16px;"></div>
         <p style="margin-top: 14px;">Dengan fuzzy, keduanya dinilai hampir sama.</p>
       </section>
@@ -159,31 +157,23 @@
             <h2 class="kartu-dok-judul">Inferensi Mamdani</h2>
           </div>
         </div>
-        <p>Semua aturan digabung menjadi satu skor lewat tiga tahap:</p>
-        <ol class="alur" style="margin: 14px 0;">
-          <li><b>MIN</b>Ambil derajat terkecil di tiap aturan.</li>
-          <li><b>MAX</b>Gabungkan hasilnya, ambil yang terbesar.</li>
-          <li><b>Centroid</b>Titik beratnya menjadi skor.</li>
-        </ol>
+        <div class="tahap">
+          <figure><svg viewBox="0 0 160 96" aria-hidden="true"><path class="as" d="M10 84H150"/><rect x="34" y="22" width="34" height="62" rx="5" fill="#C9D8DE"/><rect x="92" y="48" width="34" height="36" rx="5" fill="#E46A2E"/><path class="tt" d="M18 48H142"/></svg><figcaption><b>1. Ambil yang terkecil</b>kekuatan tiap aturan (MIN)</figcaption></figure><svg class="panah" viewBox="0 0 40 20" aria-hidden="true"><path d="M2 10H34M26 3l8 7-8 7"/></svg>
+          <figure><svg viewBox="0 0 160 96" aria-hidden="true"><path class="as" d="M10 84H150"/><path d="M22 84L42 58H72L92 84Z" fill="#F2C94C" opacity=".85"/><path d="M62 84L88 34H112L138 84Z" fill="#E46A2E" opacity=".8"/></svg><figcaption><b>2. Gabungkan</b>ambil yang terbesar (MAX)</figcaption></figure><svg class="panah" viewBox="0 0 40 20" aria-hidden="true"><path d="M2 10H34M26 3l8 7-8 7"/></svg>
+          <figure><svg viewBox="0 0 160 96" aria-hidden="true"><path class="as" d="M10 84H150"/><path d="M22 84L42 58H75L88 34H112L138 84Z" fill="#C6E2DF"/><path class="ts" d="M90 84V20"/><circle cx="90" cy="60" r="7" fill="#16325C"/></svg><figcaption><b>3. Cari titik berat</b>jadi satu skor (centroid)</figcaption></figure>
+        </div>
         <div class="kartu-grafik"><h3>Himpunan skor risiko</h3><div class="grafik" data-grafik="keluaran"></div></div>
         <p class="kecil" style="margin-top: 14px;">Pada sebagian kecil kombinasi berisiko rendah, skor bisa turun sekitar 3 poin ketika salah satu masukan naik. Ini sifat bawaan gabungan MIN, MAX, dan centroid.</p>
       </section>
 
-      <section id="istilah" class="kartu-dok">
-        <div class="kartu-dok-kepala">
-          <div>
-            <h2 class="kartu-dok-judul">Istilah singkat</h2>
-          </div>
-        </div>
-        <dl class="kamus">
+      <section id="istilah" class="lipat"><details class="lanjut"><summary>Arti istilah</summary><dl class="kamus">
           <dt>Fuzzy</dt>
           <dd>Cara menilai yang mengenal "agak" dan "sedikit", bukan hanya ya atau tidak.</dd>
           <dt>Himpunan</dt>
           <dd>Satu tingkat penilaian, misalnya FWI "rendah", "sedang", atau "tinggi".</dd>
           <dt>Derajat keanggotaan</dt>
           <dd>Seberapa kuat sebuah angka masuk ke satu tingkat, dari 0 sampai 1.</dd>
-        </dl>
-      </section>
+        </dl></details></section>
 
       <!-- Navigasi Bawah (Sebelumnya & Berikutnya) -->
       <nav class="nav-halaman" aria-label="Navigasi halaman detail">
@@ -213,6 +203,6 @@
 </footer>
 
 <!-- 5. Menu Tab Bawah (Khusus Layar HP) -->
-<script src="js/grafik.js?v=9"></script>
+<script src="js/grafik.js?v=10"></script>
 </body>
 </html>

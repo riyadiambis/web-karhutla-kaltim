@@ -292,42 +292,44 @@
     ], ["", "angka", "angka", "angka"]);
   }
 
-  function isiAturan() {
-    return tabel(["No", "FWI", "Lokasi", "Risiko"], data.cara.aturan.map(function (a, i) {
-      return [String(i + 1), esc(a[0]), esc(a[1]), badge(a[2])];
-    }), ["angka", "", "", ""]);
-  }
+  var URUT = ["tinggi", "sedang", "rendah"], KODE = { "rendah": "rendah", "sedang": "sedang", "tinggi": "tinggi", "sangat tinggi": "sangat" };
 
-  function isiKenapa() {
-    var k = data.contoh.batas_kaku;
-    return tabel(["FWI", "Batas kaku", "Fuzzy"], k.nilai.map(function (n) {
-      return ["<b>" + fmt(n.fwi, 1) + "</b>", n.kaku ? "Kelas naik" : "Kelas tetap", "tinggi " + fmt(n.tinggi, 2)];
-    }), ["angka", "", "angka"]);
+  // 9 aturan sebagai kotak 3 x 3. aktif: aturan yang menyala pada satu contoh, dengan kekuatannya
+  function matriks(aktif) {
+    var hasil = {}, kuat = {};
+    data.cara.aturan.forEach(function (a) { hasil[a[0] + "|" + a[1]] = a[2]; });
+    (aktif || []).forEach(function (a) { kuat[a.fwi + "|" + a.lokasi] = a.kekuatan; });
+    return '<div class="matriks-bungkus"><table class="matriks' + (aktif ? " ada-aktif" : "") + '"><caption class="sr">Hasil aturan menurut bahaya cuaca dan kerawanan lokasi</caption><tbody>' +
+      URUT.map(function (f) {
+        return '<tr><th scope="row"><small>Cuaca</small>' + f + "</th>" + data.cara.himpunan.map(function (l) {
+          var k = f + "|" + l, n = kuat[k];
+          return '<td class="m-' + KODE[hasil[k]] + (n ? " nyala" : "") + '">' + esc(hasil[k]) + (n ? "<b>" + fmt(n, 2) + "</b>" : "") + "</td>";
+        }).join("") + "</tr>";
+      }).join("") + "<tr><td></td>" + data.cara.himpunan.map(function (l) { return '<th scope="col"><small>Lokasi</small>' + l + "</th>"; }).join("") + "</tr></tbody></table></div>";
   }
+  function isiMatriks() { return matriks(); }
 
   function isiContoh(i) {
-    var c = data.contoh.contoh[i];
-    function sebut(d) {
-      return Object.keys(d).map(function (l) { return d[l] > 0.0005 ? "<b>" + esc(l) + " " + fmt(d[l], 2) + "</b>" : '<span class="redam">' + esc(l) + " 0</span>"; }).join(" · ");
-    }
-    var per = {}, urut = [];
+    var c = data.contoh.contoh[i], per = {}, urut = [];
     c.aturan.forEach(function (a) { if (!per[a.maka]) { per[a.maka] = []; urut.push(a.maka); } per[a.maka].push(a.kekuatan); });
-    return "<h3>Contoh " + (i + 1) + ": " + esc(c.judul) + " " + badge(c.kelas) + "</h3>" +
-      '<ul class="input-contoh"><li>FWI <b>' + fmt(c.fwi, 1) + "</b></li><li>kerawanan lokasi <b>" + fmt(c.lokasi, 1) + "% hari</b></li></ul>" +
-      "<h4>Langkah 1. Ubah ke derajat</h4><p>FWI diubah dulu dengan ln(1 + FWI) = " + fmt(c.log_fwi, 3) + " karena nilainya menumpuk di angka kecil.</p>" +
-      tabel(["Masukan", "Derajat"], [["FWI", sebut(c.derajat.fwi)], ["Lokasi", sebut(c.derajat.lokasi)]], ["", ""]) +
-      "<h4>Langkah 2. Aturan yang aktif</h4><ul>" + c.aturan.map(function (a) {
-        return "<li>JIKA FWI <b>" + esc(a.fwi) + "</b> (" + fmt(a.derajat[0], 2) + ") DAN lokasi <b>" + esc(a.lokasi) + "</b> (" + fmt(a.derajat[1], 2) + ") MAKA risiko <b>" + esc(a.maka) +
-          '</b><br><span class="rumus">kekuatan = MIN(' + fmt(a.derajat[0], 2) + "; " + fmt(a.derajat[1], 2) + ") = " + fmt(a.kekuatan, 2) + "</span></li>";
-      }).join("") + '</ul><p class="rumus">Agregasi MAX: ' + urut.map(function (k) {
-        return esc(k) + " = " + fmt(Math.max.apply(null, per[k]), 2);
-      }).join(", ") + "</p>" +
-      "<h4>Langkah 3. Titik berat jadi skor</h4>" +
-      '<div class="hasil-akhir"><span class="skor">' + fmt(c.skor, 1) + "</span>" + badge(c.kelas) + '<span class="cocok">Dihitung dengan mesin yang sama dengan pembaruan harian</span></div>';
+    function masukan(nama, nilai, d) {
+      return '<div class="masuk"><b>' + nama + "</b><strong>" + nilai + "</strong>" + data.cara.himpunan.map(function (h, k) {
+        return '<div class="der"><span>' + h + '</span><i><u style="width:' + Math.round(d[h] * 100) + "%;background:" + BAHAYA[k] + '"></u></i><em>' + fmt(d[h], 2) + "</em></div>";
+      }).join("") + "</div>";
+    }
+    return "<h3>" + esc(c.judul) + "</h3>" +
+      '<div class="langkah3"><section><h4>1. Ubah ke derajat</h4>' +
+      masukan("Bahaya cuaca (FWI)", fmt(c.fwi, 1), c.derajat.fwi) + masukan("Kerawanan lokasi", fmt(c.lokasi, 1) + "% hari", c.derajat.lokasi) +
+      "</section><section><h4>2. Aturan yang menyala</h4>" + matriks(c.aturan) + "</section>" +
+      '<section><h4>3. Jadi satu skor</h4><div class="skor-besar"><strong>' + fmt(c.skor, 1) + "</strong>" + badge(c.kelas) +
+      '<div class="pita" aria-hidden="true"><i></i><i></i><i></i><i></i><u style="left:' + c.skor + '%"></u></div><div class="pita-ket" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></div></section></div>' +
+      '<details class="lanjut"><summary>Lihat hitungannya</summary><div><p class="rumus">ln(1 + FWI) = ' + fmt(c.log_fwi, 3) + "</p><ul>" + c.aturan.map(function (a) {
+        return '<li class="rumus">cuaca ' + esc(a.fwi) + ", lokasi " + esc(a.lokasi) + ": MIN(" + fmt(a.derajat[0], 2) + "; " + fmt(a.derajat[1], 2) + ") = " + fmt(a.kekuatan, 2) + ", " + esc(a.maka) + "</li>";
+      }).join("") + '</ul><p class="rumus">MAX: ' + urut.map(function (k) { return esc(k) + " = " + fmt(Math.max.apply(null, per[k]), 2); }).join(", ") + "</p></div></details>";
   }
 
   var ISI = {
-    batas: isiBatas, aturan: isiAturan, kenapa: isiKenapa,
+    batas: isiBatas, matriks: isiMatriks,
     "contoh-1": function () { return isiContoh(0); },
     "contoh-2": function () { return isiContoh(1); }
   };

@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="css/gaya.css?v=9">
 <link rel="stylesheet" href="css/artikel.css">
-<link rel="stylesheet" href="css/tema.css?v=19">
+<link rel="stylesheet" href="css/tema.css?v=21">
 </head>
 <body class="hal-detail" data-data="cara_kerja">
 <nav class="menu" aria-label="Menu utama">
@@ -130,32 +130,15 @@
           </div>
           <span class="kartu-dok-badge">9 Aturan</span>
         </div>
-        <p>Contoh membacanya: JIKA FWI tinggi DAN kerawanan lokasi sedang MAKA risikonya tinggi.</p>
-        <div data-isi="aturan"></div>
+        <div data-isi="matriks"></div>
       </section>
 
       <section class="kartu-dok">
-        <div class="kartu-dok-kepala">
-          <div>
-            <h2 class="kartu-dok-judul">Dari mana hasil tiap aturan</h2>
-          </div>
+        <div class="kartu-dok-kepala"><div><h2 class="kartu-dok-judul">Dari mana warnanya</h2></div></div>
+        <div class="poin" role="img" aria-label="Poin cuaca 0 sampai 2 ditambah poin lokasi 0 sampai 2. Jumlah 0 sampai 1 rendah, 2 sedang, 3 tinggi, 4 sangat tinggi.">
+          <span><b>0, 1, 2</b>poin cuaca</span><em>+</em><span><b>0, 1, 2</b>poin lokasi</span><em>=</em>
+          <ul><li style="--w: var(--rendah)"><b>0, 1</b>Rendah</li><li style="--w: var(--sedang)"><b>2</b>Sedang</li><li style="--w: var(--tinggi)"><b>3</b>Tinggi</li><li style="--w: var(--sangat)"><b>4</b>Sangat Tinggi</li></ul>
         </div>
-        <p>Setiap himpunan diberi poin bahaya, lalu poin kedua masukan dijumlahkan.</p>
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0;">
-          <div style="background: var(--s-low); padding: 12px; border-radius: var(--r); text-align: center; border-top: 3px solid #3A9D5D;">
-            <b style="font-size: 1.3rem; color: #2F8049; display: block;">0</b>
-            <span style="font-weight: 700; font-size: 0.85rem; color: var(--primary); display: block;">Rendah</span>
-          </div>
-          <div style="background: var(--s-low); padding: 12px; border-radius: var(--r); text-align: center; border-top: 3px solid #F2C94C;">
-            <b style="font-size: 1.3rem; color: #9A7B1C; display: block;">1</b>
-            <span style="font-weight: 700; font-size: 0.85rem; color: var(--primary); display: block;">Sedang</span>
-          </div>
-          <div style="background: var(--s-low); padding: 12px; border-radius: var(--r); text-align: center; border-top: 3px solid #E46A2E;">
-            <b style="font-size: 1.3rem; color: #C2531C; display: block;">2</b>
-            <span style="font-weight: 700; font-size: 0.85rem; color: var(--primary); display: block;">Tinggi</span>
-          </div>
-        </div>
-        <p>Jumlah 0 sampai 1 menjadi risiko rendah, 2 sedang, 3 tinggi, dan 4 sangat tinggi.</p>
       </section>
 
       <section class="kartu-dok">
@@ -195,6 +178,6 @@
 </footer>
 
 <!-- 5. Menu Tab Bawah (Khusus Layar HP) -->
-<script src="js/grafik.js?v=9"></script>
+<script src="js/grafik.js?v=10"></script>
 </body>
 </html>
