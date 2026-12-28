@@ -245,3 +245,81 @@ h1, h2, h3, h4 { font-family: var(--font-sans); letter-spacing: -0.015em; }
 @media (max-width: 379px) {
   .hero .hero-pesut { width: 112px; }
 }
+
+/* Menu aktif: tombol navy yang bergeser ke menu tujuan saat pindah halaman */
+.menu a > svg, .menu a > span, .menu a > i { position: relative; z-index: 1; }
+.menu li a { transition: color 0.15s ease, background-color 0.15s ease; }
+.menu li a[aria-current]:not(.m-peta), .menu li a[aria-current]:not(.m-peta):hover { color: #FFFFFF; font-weight: 600; }
+.menu a[aria-current]:not(.m-peta)::after { z-index: 0; inset: 5px 2px; width: auto; height: auto; border-radius: 20px; background: var(--primary); view-transition-name: menu-aktif; }
+.menu .m-peta i { position: relative; }
+.m-peta[aria-current] i { view-transition-name: menu-aktif; }
+.menu li a:not([aria-current]):active { transform: scale(0.96); }
+@media (min-width: 1000px) {
+  .menu li a:not(.m-peta) { width: 76px; min-height: 70px; margin: 0 auto; border-radius: 22px; }
+  .menu li a:not(.m-peta):not([aria-current]):hover { background: var(--s2); }
+  .menu a[aria-current]:not(.m-peta)::after { inset: 0; border-radius: 22px; }
+}
+@media (max-width: 999px) { .menu .m-peta i { position: absolute; } .menu li a:not(.m-peta) { padding-bottom: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .menu { view-transition-name: menu; }
+  .menu li:nth-child(1) svg { view-transition-name: mi1; } .menu li:nth-child(1) span { view-transition-name: mt1; }
+  .menu li:nth-child(2) svg { view-transition-name: mi2; } .menu li:nth-child(2) span { view-transition-name: mt2; }
+  .menu li:nth-child(3) svg { view-transition-name: mi3; } .menu li:nth-child(3) span { view-transition-name: mt3; }
+  .menu li:nth-child(4) svg { view-transition-name: mi4; } .menu li:nth-child(4) span { view-transition-name: mt4; }
+  .menu li:nth-child(5) svg { view-transition-name: mi5; } .menu li:nth-child(5) span { view-transition-name: mt5; }
+  ::view-transition-group(menu-aktif) { animation-duration: 0.32s; animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.16s; }
+}
+
+/* Layar lebar: isi memenuhi lebar, teks ikut membesar, pesut tetap pendamping */
+@media (min-width: 1000px) { .baca, .kaki { max-width: 1760px; } }
+@media (min-width: 1400px) {
+  .hal-beranda .app { grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); max-width: 2000px; max-height: 1080px; margin: max(0px, calc((100dvh - 1080px) / 2)) auto 0; }
+  .hal-beranda .utama { gap: 20px; padding: 24px 28px; }
+  .hal-beranda .hero { flex: 1 1 0; max-height: 480px; min-height: 270px; }
+  .hal-beranda .hero-isi { width: 58%; padding: 20px 0 20px 40px; }
+  .hal-beranda .hero #rek-kelas { font-size: clamp(4rem, 5.2vw, 6.4rem); line-height: 1.12; }
+  .hal-beranda .hero-pesut { right: 4%; height: min(calc(100% - 20px), 380px); max-width: 38%; }
+  .hal-beranda #hero-tgl, .hal-beranda #hero-kab { font-size: 1.12rem; } .hal-beranda #hero-skor { font-size: 1.06rem; }
+  .hal-beranda .batang { max-width: 460px; }
+  .hal-beranda .papan ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 0 18px; }
+  .hal-beranda .papan li:nth-child(4n + 1) { border-top: 0; }
+  .hal-beranda .papan button { min-height: 44px; }
+  .pembuka { min-height: 230px; padding: 44px 420px 44px 44px; }
+  .pembuka h1 { font-size: 2.6rem; } .pembuka p { font-size: 1.18rem; max-width: 60ch; }
+  .pembuka img { right: 60px; width: 246px; } .pembuka::before { width: 460px; }
+}
+@media (min-width: 1400px) and (min-height: 900px) {
+  .hal-beranda .utama { justify-content: space-between; }
+  .hal-beranda .deret button { padding: 14px 0; border-radius: 26px; font-size: 0.94rem; } .hal-beranda .deret .muka { width: 54px; } .hal-beranda .porsi { width: 46px; } .hal-beranda .deret b { font-size: 1.12rem; }
+  .hal-beranda .dua div { min-height: 140px; padding-left: 28px; font-size: 1.18rem; } .hal-beranda .dua img { width: 122px; }
+  .hal-beranda .papan { padding: 22px 18px 16px; } .hal-beranda .papan button { min-height: 50px; }
+}
+@media (min-width: 1500px) {
+  .empat .petak { padding: 24px; } .empat .petak h3 { font-size: 1.18rem; } .empat .petak p { font-size: 1rem; }
+  .empat .petak:not(.kls) { display: grid; grid-template-columns: minmax(0, 1fr) 104px; column-gap: 16px; align-content: center; }
+  .empat .petak:not(.kls) h3, .empat .petak:not(.kls) p { grid-column: 1; }
+  .empat .petak:not(.kls) > img { grid-column: 2; grid-row: 1 / span 2; margin: 0; align-self: center; }
+  .empat .petak.kls { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 18px; align-content: center; }
+  .empat .petak.kls .muka { width: 64px; margin: 0; grid-row: 1 / span 2; align-self: center; }
+  .belah { padding: 36px; gap: 48px; } .belah p { max-width: 62ch; font-size: 1.06rem; }
+  .baca .daftar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1400px) {
+  .bungkus-detail, .hal-detail .bungkus { max-width: 1600px; }
+  .layout-detail { grid-template-columns: 310px minmax(0, 1fr); }
+  .header-detail p { max-width: 80ch; }
+}
+/* laptop lebar yang pendek, misalnya 1536x730 */
+@media (min-width: 1400px) and (max-height: 899px) {
+  .hal-beranda .utama { gap: 14px; padding: 18px 24px 16px; }
+  .hal-beranda .hero { min-height: 262px; }
+  .hal-beranda .hero-isi { padding: 12px 0 12px 32px; }
+  .hal-beranda .hero #rek-kelas { font-size: 3.6rem; line-height: 1.16; }
+  .hal-beranda .hero[data-kelas="sangat"] #rek-kelas { font-size: 2.9rem; }
+  .hal-beranda #hero-tgl, .hal-beranda #hero-kab { font-size: 1rem; } .hal-beranda .hero #hero-kab { margin-top: 0; }
+  .hal-beranda .batang { margin: 8px 0 4px; } .hal-beranda .hero .tombol { min-height: 44px; margin-top: 10px; }
+  .hal-beranda .judul-baris { margin-bottom: 6px; }
+}
+@media (min-width: 1400px) and (min-height: 900px) { .hal-beranda .hero[data-kelas="sangat"] #rek-kelas { font-size: clamp(3rem, 3.7vw, 4.4rem); white-space: nowrap; } }
