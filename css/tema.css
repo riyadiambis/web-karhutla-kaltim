@@ -408,3 +408,6 @@ h1, h2, h3, h4 { font-family: var(--font-sans); letter-spacing: -0.015em; }
 .bergambar { flex-direction: row; align-items: center; gap: 18px; } .bergambar > svg { flex: none; width: 92px; height: 92px; }
 @media (min-width: 700px) and (max-width: 1099px) { .bergambar { flex-direction: column; align-items: flex-start; gap: 12px; } }
 .konten-detail .contoh { margin: 0; padding: 0; border: 0; background: none; } .konten-detail .contoh .lanjut { margin-bottom: 0; }
+@media (min-width: 900px) and (max-width: 1399px) { .ikon4 { grid-template-columns: repeat(2, 44px); gap: 4px 14px; } }
+.matriks th, .matriks td { padding: 2px; }
+@media (max-width: 359px) { .matriks td[class], .langkah3 .matriks td[class], .matriks th { font-size: 0.75rem; } .skala span { padding: 0; font-size: 0.6875rem; } .skala b { font-size: 0.8125rem; } }
