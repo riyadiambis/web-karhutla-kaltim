@@ -26,7 +26,7 @@ jobs:
       - name: Pasang library
         run: pip install -r requirements.txt
 
-      - name: Uji konsistensi dengan notebook
+      - name: Uji mesin FWI dan fuzzy
         run: python python/uji_konsistensi.py
 
       - name: Ambil prakiraan dan hitung risiko
@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/risiko.json
+          git add data/risiko.json data/kondisi_fwi.json
           if git diff --cached --quiet; then
             echo "Tidak ada perubahan"
           else

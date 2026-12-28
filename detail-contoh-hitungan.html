@@ -2,44 +2,29 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B2A42">
-<title>Contoh Hitungan Lengkap | Peringatan Dini Risiko Karhutla Kaltim</title>
-<meta name="description" content="Pembuktian langkah demi langkah hitungan sistem fuzzy Mamdani untuk dua data cuaca riil historis di Kalimantan Timur.">
+<meta name="theme-color" content="#16325C">
+<title>Contoh Hitungan | Peringatan Dini Risiko Karhutla Kaltim</title>
+<meta name="description" content="Dua contoh hitungan skor risiko karhutla langkah demi langkah.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/gaya.css">
+<link rel="stylesheet" href="css/gaya.css?v=9">
 <link rel="stylesheet" href="css/artikel.css">
+<link rel="stylesheet" href="css/tema.css?v=13">
 </head>
-<body data-data="contoh_hitung">
-<!-- 1. Header & Navigasi Utama -->
-<header class="kepala-beranda">
-  <p class="strip-info">Sistem riset Informatika Universitas Mulawarman. Bukan pengganti peringatan resmi BMKG atau BPBD.</p>
-  <div class="nav-beranda">
-    <div class="bungkus baris-nav">
-      <a class="merek-beranda" href="index.html" aria-label="Karhutla Kaltim, Beranda">
-        <span class="logo-beranda" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="#F2C94C">
-            <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.61 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
-          </svg>
-        </span>
-        <span class="merek-teks">
-          <b>Karhutla Kaltim</b>
-          <small class="sub-desktop">SISTEM PERINGATAN DINI</small>
-          <small class="sub-mobile">Cara Kerja</small>
-        </span>
-      </a>
-      <nav class="menu-beranda" aria-label="Menu utama">
-        <a href="index.html">Beranda</a>
-        <a href="peta-risiko.html">Peta Risiko</a>
-        <a href="cara-kerja.html" class="aktif" aria-current="page">Cara Kerja</a>
-        <a href="tentang.html">Tentang</a>
-      </nav>
-    </div>
-  </div>
-</header>
+<body class="hal-detail" data-data="contoh_hitung">
+<nav class="menu" aria-label="Menu utama">
+  <a class="menu-logo" href="index.html" aria-label="Karhutla Kaltim, Beranda"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="#F9A84B" aria-hidden="true"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.61 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg></span></a>
+  <ul>
+    <li><a href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6 2.8 10.2a1 1 0 0 0-.3.8V20a2 2 0 0 0 2 2h4.7v-6.2h5.6V22h4.7a2 2 0 0 0 2-2v-9a1 1 0 0 0-.3-.8Z"/></svg><span>Beranda</span></a></li>
+    <li><a href="cara-kerja.html" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2ZM9 19.6h6V21a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1Z"/></svg><span>Cara Kerja</span></a></li>
+    <li><a href="peta-risiko.html" class="m-peta"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7.6 7.6 0 0 0-7.6 7.6C4.4 15.200 12 22 12 22s7.600-6.800 7.600-12.400A7.600 7.600 0 0 0 12 2Zm0 10.400a2.900 2.900 0 1 1 0-5.800 2.900 2.900 0 0 1 0 5.800Z"/></svg></i><span>Peta</span></a></li>
+    <li><a href="detail-hasil-uji-satelit.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="11" width="5" height="10" rx="1.600"/><rect x="9.500" y="3" width="5" height="18" rx="1.600"/><rect x="16" y="7.500" width="5" height="13.500" rx="1.600"/></svg><span>Hasil Uji</span></a></li>
+    <li><a href="tentang.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.400a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3ZM13.500 17a1.500 1.500 0 0 1-3 0v-4a1.500 1.500 0 0 1 3 0Z"/></svg><span>Tentang</span></a></li>
+  </ul>
+</nav>
+<header class="bilah"><a href="cara-kerja.html" aria-label="Kembali ke Cara Kerja"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><b>Penjelasan detail</b></header>
 
 <!-- 2. Sub-Bar Breadcrumbs & Link Kembali -->
 <div class="sub-bar">
@@ -47,7 +32,7 @@
     <nav class="breadcrumb" aria-label="Navigasi remah roti">
       <a href="cara-kerja.html">Cara Kerja</a>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-      <span class="aktif">Contoh Hitungan Lengkap</span>
+      <span class="aktif">Contoh Hitungan</span>
     </nav>
     <a class="link-kembali" href="cara-kerja.html">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
@@ -69,10 +54,10 @@
         <h3 class="sidebar-judul">Daftar Halaman Detail</h3>
         <ul class="nav-detail-daftar" role="list">
           <li>
-            <a href="detail-lima-data-cuaca.html">
+            <a href="detail-data-masukan.html">
               <div class="item-kiri">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
-                <span>Lima data cuaca</span>
+                <span>Data yang dipakai</span>
               </div>
               <span class="item-nomor">01</span>
             </a>
@@ -87,10 +72,10 @@
             </a>
           </li>
           <li>
-            <a href="detail-45-aturan.html">
+            <a href="detail-sembilan-aturan.html">
               <div class="item-kiri">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-                <span>45 aturan penilaian</span>
+                <span>Sembilan aturan penilaian</span>
               </div>
               <span class="item-nomor">03</span>
             </a>
@@ -99,7 +84,7 @@
             <a href="detail-contoh-hitungan.html" class="aktif" aria-current="page">
               <div class="item-kiri">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg>
-                <span>Contoh hitungan lengkap</span>
+                <span>Contoh hitungan</span>
               </div>
               <span class="item-nomor">04</span>
             </a>
@@ -127,49 +112,43 @@
       <details class="detail-menu-mobile">
         <summary>Halaman detail lain</summary>
         <ul class="nav-detail-daftar" role="list">
-          <li><a href="detail-lima-data-cuaca.html">01. Lima data cuaca</a></li>
+          <li><a href="detail-data-masukan.html">01. Data yang dipakai</a></li>
           <li><a href="detail-cara-menilai-tingkat.html">02. Cara menilai tingkat</a></li>
-          <li><a href="detail-45-aturan.html">03. 45 aturan penilaian</a></li>
-          <li><a href="detail-contoh-hitungan.html" class="aktif">04. Contoh hitungan lengkap</a></li>
+          <li><a href="detail-sembilan-aturan.html">03. Sembilan aturan penilaian</a></li>
+          <li><a href="detail-contoh-hitungan.html" class="aktif">04. Contoh hitungan</a></li>
           <li><a href="detail-hasil-uji-satelit.html">05. Hasil uji dengan data satelit</a></li>
         </ul>
       </details>
 
       <!-- Judul & Kategori -->
       <header class="header-detail">
-        <div class="badge-kategori">
-          <span class="titik"></span>
-          <span>Simulasi Numerik</span>
-        </div>
-        <h1>Contoh Hitungan Lengkap</h1>
-        <p>Pembuktian langkah demi langkah hitungan fuzzy Mamdani dari data cuaca nyata hingga menghasilkan skor akhir.</p>
+        <div class="badge-kategori"><span class="titik"></span><span>Simulasi Numerik</span></div>
+        <h1>Contoh Hitungan</h1>
+        <p>Dari dua angka masukan sampai menjadi skor dan kelas.</p>
       </header>
 
-      <!-- Kotak Ringkasnya -->
       <section class="kotak-ringkas">
         <span class="badge-ringkas">Ringkasnya</span>
-        <p class="teks-ringkas-besar">Dua contoh berikut dihitung dengan modul fuzzy yang sama dengan sistem harian, memakai data cuaca historis dari notebook riset. Angka derajat ditampilkan dua desimal.</p>
+        <p class="teks-ringkas-besar">Contoh pertama sama dengan yang ada di naskah riset. Contoh kedua adalah kotak dengan skor tertinggi pada 28 Desember 2026.</p>
       </section>
 
-      <!-- Contoh 1: Data Historis 1 -->
       <section id="contoh" class="kartu-dok">
         <article class="contoh" data-isi="contoh-1"></article>
       </section>
 
-      <!-- Contoh 2: Data Historis 2 -->
       <section class="kartu-dok">
         <article class="contoh" data-isi="contoh-2"></article>
       </section>
 
       <!-- Navigasi Bawah (Sebelumnya & Berikutnya) -->
       <nav class="nav-halaman" aria-label="Navigasi halaman detail">
-        <a class="kartu-nav-hal" href="detail-45-aturan.html">
+        <a class="kartu-nav-hal" href="detail-sembilan-aturan.html">
           <div class="knh-arah">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
             <span>Sebelumnya</span>
           </div>
-          <div class="knh-judul">45 Aturan Penilaian</div>
-          <p class="knh-ket">Struktur hierarki dua tingkat dan tabel aturan.</p>
+          <div class="knh-judul">Sembilan Aturan Penilaian</div>
+          <p class="knh-ket">Tabel lengkap dan asal hasilnya.</p>
         </a>
         <a class="kartu-nav-hal kanan" href="detail-hasil-uji-satelit.html">
           <div class="knh-arah">
@@ -177,7 +156,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </div>
           <div class="knh-judul">Hasil Uji Satelit</div>
-          <p class="knh-ket">Validasi retrospektif terhadap titik panas NASA FIRMS.</p>
+          <p class="knh-ket">Dicocokkan dengan titik panas satelit.</p>
         </a>
       </nav>
     </main>
@@ -185,39 +164,12 @@
 </div>
 
 <!-- 4. Footer Standar Tiga Kolom -->
-<footer class="kaki-utama">
-  <div class="bungkus">
-    <div class="grid-kaki">
-      <div class="kolom-kaki">
-        <h4>TENTANG SITUS</h4>
-        <p>Sistem Peringatan Dini Karhutla Kaltim dikembangkan untuk pemantauan potensi kebakaran hutan dan lahan berbasis estimasi cuaca terpadu di wilayah Kalimantan Timur.</p>
-      </div>
-      <div class="kolom-kaki">
-        <h4>SUMBER DATA</h4>
-        <p>Prakiraan cuaca harian dari Open-Meteo. Hasil sistem diuji dengan data titik panas NASA FIRMS 2019 sampai 2026.</p>
-      </div>
-      <div class="kolom-kaki">
-        <h4>PENTING</h4>
-        <p>Skor menunjukkan potensi bahaya berdasarkan cuaca, bukan kepastian kebakaran. Untuk keadaan darurat, hubungi BPBD setempat.</p>
-      </div>
-    </div>
-    <div class="bawah-kaki">
-      <p>Samarinda, Kalimantan Timur • Informatika Universitas Mulawarman</p>
-      <p>&copy; 2026 Sistem Peringatan Dini Karhutla Kaltim</p>
-    </div>
-  </div>
+<footer class="kaki">
+  <p>Cuaca dari <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>, titik panas dari <a href="https://firms.modaps.eosdis.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA FIRMS</a>. Skor menunjukkan potensi bahaya dari cuaca dan riwayat lokasi, bukan kepastian kebakaran.</p>
+  <p>Sistem riset Informatika Universitas Mulawarman, bukan pengganti peringatan resmi BMKG atau BPBD. Untuk keadaan darurat, hubungi BPBD setempat.</p>
 </footer>
 
 <!-- 5. Menu Tab Bawah (Khusus Layar HP) -->
-<nav class="tab-bawah" aria-label="Menu utama HP">
-  <ul>
-    <li><a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Beranda</span></a></li>
-    <li><a href="peta-risiko.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4-3 5-3 9a4 4 0 0 0 8 0c0-2-1-3-1-5 3 2 5 5 5 9a9 9 0 0 1-18 0c0-6 5-8 9-13z"/></svg><span>Peta Risiko</span></a></li>
-    <li><a href="cara-kerja.html" class="aktif" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3h12V9M12 12v3"/></svg><span>Cara Kerja</span></a></li>
-    <li><a href="tentang.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Tentang</span></a></li>
-  </ul>
-</nav>
-
-<script src="js/grafik.js"></script>
+<script src="js/grafik.js?v=9"></script>
 </body>
 </html>

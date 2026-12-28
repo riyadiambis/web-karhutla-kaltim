@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pratinjau Data Risiko Karhutla (acuan frontend)</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="pustaka/leaflet/leaflet.css">
 <style>
   body { font-family: system-ui, sans-serif; margin: 0; padding: 12px; background: #fafafa; color: #222; }
   .catatan { background: #fff3cd; border: 1px solid #e0c060; padding: 8px 12px; border-radius: 6px; font-size: 14px; }
@@ -38,9 +38,9 @@
     <table id="kabupaten"></table>
   </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="pustaka/leaflet/leaflet.js"></script>
 <script>
-const WARNA = { "Rendah": "#2e9e4f", "Sedang": "#f2c230", "Tinggi": "#e03b2f", "Sangat Tinggi": "#8b1a1a" };
+const WARNA = { "Rendah": "#3A9D5D", "Sedang": "#F2C94C", "Tinggi": "#E46A2E", "Sangat Tinggi": "#9B1C1C" };
 const URUT_KELAS = ["Rendah", "Sedang", "Tinggi", "Sangat Tinggi"];
 const SETENGAH_GRID = 0.12;
 let data = null;

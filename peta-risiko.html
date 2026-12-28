@@ -2,45 +2,29 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B2A42">
+<meta name="theme-color" content="#16325C">
 <title>Peta Risiko | Peringatan Dini Risiko Karhutla Kaltim</title>
 <meta name="description" content="Peta layar penuh risiko karhutla Kalimantan Timur untuk 11 hari, dengan filter kelas bahaya dan detail cuaca tiap kotak.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="css/gaya.css">
+<link rel="stylesheet" href="pustaka/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/gaya.css?v=9">
+<link rel="stylesheet" href="css/tema.css?v=13">
 </head>
-<body class="hal-peta ada-tab-bawah">
-
-<!-- 1. Header & Navigasi Utama -->
-<header class="kepala-beranda">
-  <p class="strip-info">Sistem riset Informatika Universitas Mulawarman. Bukan pengganti peringatan resmi BMKG atau BPBD.</p>
-  <div class="nav-beranda">
-    <div class="bungkus baris-nav">
-      <a class="merek-beranda" href="index.html" aria-label="Karhutla Kaltim, Beranda">
-        <span class="logo-beranda" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="#F2C94C">
-            <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.61 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
-          </svg>
-        </span>
-        <span class="merek-teks">
-          <b>Karhutla Kaltim</b>
-          <small class="sub-desktop">SISTEM PERINGATAN DINI</small>
-          <small class="sub-mobile">Peta Risiko</small>
-        </span>
-      </a>
-      <nav class="menu-beranda" aria-label="Menu utama">
-        <a href="index.html">Beranda</a>
-        <a href="peta-risiko.html" class="aktif" aria-current="page">Peta Risiko</a>
-        <a href="cara-kerja.html">Cara Kerja</a>
-        <a href="tentang.html">Tentang</a>
-      </nav>
-    </div>
-  </div>
-</header>
+<body class="hal-peta">
+<nav class="menu" aria-label="Menu utama">
+  <a class="menu-logo" href="index.html" aria-label="Karhutla Kaltim, Beranda"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="#F9A84B" aria-hidden="true"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.61 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg></span></a>
+  <ul>
+    <li><a href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6 2.8 10.2a1 1 0 0 0-.3.8V20a2 2 0 0 0 2 2h4.7v-6.2h5.6V22h4.7a2 2 0 0 0 2-2v-9a1 1 0 0 0-.3-.8Z"/></svg><span>Beranda</span></a></li>
+    <li><a href="cara-kerja.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2ZM9 19.6h6V21a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1Z"/></svg><span>Cara Kerja</span></a></li>
+    <li><a href="peta-risiko.html" class="m-peta" aria-current="page"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7.6 7.6 0 0 0-7.6 7.6C4.4 15.200 12 22 12 22s7.600-6.800 7.600-12.400A7.600 7.600 0 0 0 12 2Zm0 10.400a2.900 2.900 0 1 1 0-5.800 2.900 2.900 0 0 1 0 5.800Z"/></svg></i><span>Peta</span></a></li>
+    <li><a href="detail-hasil-uji-satelit.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="11" width="5" height="10" rx="1.600"/><rect x="9.500" y="3" width="5" height="18" rx="1.600"/><rect x="16" y="7.500" width="5" height="13.500" rx="1.600"/></svg><span>Hasil Uji</span></a></li>
+    <li><a href="tentang.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.400a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3ZM13.500 17a1.500 1.500 0 0 1-3 0v-4a1.500 1.500 0 0 1 3 0Z"/></svg><span>Tentang</span></a></li>
+  </ul>
+</nav>
+<header class="bilah"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="#F9A84B" aria-hidden="true"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.61 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg></span><b>Peta risiko</b></header>
 
 <main class="layar-peta">
   <h1 class="sr">Peta risiko karhutla Kalimantan Timur</h1>
@@ -52,9 +36,10 @@
 
       <section class="kartu-peta kartu-tanggal" aria-labelledby="jdl-tanggal">
         <div class="judul-kartu">
-          <h2 id="jdl-tanggal" class="label-kecil">Pilih tanggal</h2>
-          <span class="zona-waktu">Zona WITA (UTC+8)</span>
+          <h2 id="jdl-tanggal">Pilih tanggal</h2>
+          <span id="bulan" class="zona-waktu"></span>
         </div>
+        <div class="nama-hari" aria-hidden="true"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
         <div id="tanggal" class="tanggal" role="group" aria-label="Pilih tanggal prakiraan"></div>
         <p id="catatan" class="catatan" hidden>Perkiraan kasar, bisa berubah.</p>
       </section>
@@ -71,7 +56,7 @@
       </div>
     </div>
 
-    <p class="pil-info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>Warna menunjukkan potensi bahaya dari cuaca, bukan titik api yang sedang terjadi.</p>
+    <p class="pil-info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>Warna menunjukkan potensi bahaya dari cuaca dan riwayat lokasi, bukan titik api yang sedang terjadi.</p>
   </div>
 
   <aside id="detail" class="panel-detail" data-kelas="" data-ringkas="ya" aria-label="Detail titik terpilih">
@@ -81,17 +66,8 @@
   </aside>
 </main>
 
-<nav class="tab-bawah" aria-label="Menu utama HP">
-  <ul>
-    <li><a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Beranda</span></a></li>
-    <li><a href="peta-risiko.html" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4-3 5-3 9a4 4 0 0 0 8 0c0-2-1-3-1-5 3 2 5 5 5 9a9 9 0 0 1-18 0c0-6 5-8 9-13z"/></svg><span>Peta Risiko</span></a></li>
-    <li><a href="cara-kerja.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3h12V9M12 12v3"/></svg><span>Cara Kerja</span></a></li>
-    <li><a href="tentang.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Tentang</span></a></li>
-  </ul>
-</nav>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/tabel.js?v=3"></script>
-<script src="js/peta.js?v=3"></script>
+<script src="pustaka/leaflet/leaflet.js"></script>
+<script src="js/tabel.js?v=9"></script>
+<script src="js/peta.js?v=9"></script>
 </body>
 </html>

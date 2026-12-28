@@ -21,7 +21,7 @@ Web statis berbasis HTML yang menampilkan peta risiko karhutla Kalimantan Timur 
 - Karhutla di Kaltim berulang setiap musim kemarau, tapi informasi risiko harian yang lokal belum mudah diakses publik.
 - Kondisi 2026: BMKG mencatat El Nino sangat kuat sampai awal 2027, sehingga periode ini jadi puncak titik panas Kaltim dalam catatan NASA FIRMS 2019-2026.
 - Masalah: peringatan biasanya baru keluar setelah api muncul, padahal indikator cuaca berbahaya sudah terbentuk beberapa hari sebelumnya.
-- Dasar solusi: model fuzzy Mamdani bertingkat terbukti valid terhadap 57.105 titik panas (validasi retrospektif 2019-2026, AUC 0,802). Pada kelas Sangat Tinggi, titik panas terdeteksi di 28,93% hari-grid (dibanding 0,70% pada kelas Rendah).
+- Dasar solusi: model fuzzy Mamdani 9 aturan (FWI dan kerawanan lokasi) memperoleh AUC 0,877 pada masa uji 2023-2026. Pada kelas Tinggi, titik panas terdeteksi di 25,14% hari-grid (dibanding 0,51% pada kelas Rendah).
 - Peluang: menggabungkan model fuzzy dengan data prakiraan cuaca untuk memberi peringatan dini sebelum kebakaran terjadi.
 
 ## 3. Tujuan, Ukuran Keberhasilan, dan Batasan
@@ -55,7 +55,7 @@ Versi 1 dianggap berhasil jika mampu menyajikan risiko 11 hari (H-3 sampai H+7) 
 
 | Profil | Kebutuhan Utama | Perangkat |
 |---|---|---|
-| Masyarakat / Petani | Tahu tingkat bahaya sebelum membakar lahan/sampah | Smartphone |
+| Masyarakat / Petani | Tahu tingkat bahaya kebakaran di wilayahnya | Smartphone |
 | Petugas lapangan (BPBD, Manggala Agni) | Memantau area rawan tinggi untuk patroli pencegahan | Smartphone dan laptop |
 | Perangkat desa / Penyuluh | Bahan acuan untuk instruksi dan sosialisasi kewaspadaan warga | Smartphone |
 
@@ -117,7 +117,7 @@ Aplikasi punya tiga halaman: Beranda (peta), Cara Kerja (metode fuzzy), dan Tent
 |---|---|---|
 | Peta risiko | Overlay 203 grid interaktif berwarna transparan (35% opasitas) di atas wilayah Kaltim, dilengkapi tombol mode "Peta saja" | Wajib |
 | Pemilih tanggal | Navigasi tanggal H-3 sampai H+7 (11 hari) untuk mengganti layer peta | Wajib |
-| Detail titik grid | Modal pop-up saat grid diklik: skor, suhu, kelembapan, hujan, angin, hari tanpa hujan | Wajib |
+| Detail titik grid | Modal pop-up saat grid diklik: skor, suhu, kelembapan, hujan, angin, FWI, riwayat titik panas | Wajib |
 | Ringkasan harian | Jumlah titik grid per kelas risiko | Wajib |
 | Saran tindakan | Teks rekomendasi sesuai kelas risiko tertinggi | Wajib |
 | Tabel wilayah | Kelas tertinggi dan rerata skor per kabupaten/kota | Wajib |
@@ -129,7 +129,7 @@ Aplikasi punya tiga halaman: Beranda (peta), Cara Kerja (metode fuzzy), dan Tent
 
 | Kelas | Rentang Skor | Warna | Rekomendasi Tindakan |
 |---|---|---|---|
-| Rendah | 0 - 25 | Hijau | Kondisi aman. Tetap waspada saat membakar sampah harian. |
+| Rendah | 0 - 25 | Hijau | Kondisi relatif aman. Tetap jangan membakar lahan atau sampah. |
 | Sedang | 25 - 50 | Kuning | Hindari pembakaran lahan. Pastikan sisa api padam sepenuhnya. |
 | Tinggi | 50 - 75 | Merah | Dilarang membakar lahan. Siapkan pasokan air dan sarana pemadam. |
 | Sangat Tinggi | 75 - 100 | Merah Tua | Dilarang total membakar. Laporkan kemunculan asap/api ke petugas. |
@@ -137,22 +137,21 @@ Aplikasi punya tiga halaman: Beranda (peta), Cara Kerja (metode fuzzy), dan Tent
 ### Halaman Cara Kerja (`cara-kerja.html`)
 
 - Diagram alur: data cuaca, fuzzifikasi, aturan, defuzzifikasi, skor dan kelas
-- Lima variabel input, satuan, dan alasan pemilihannya
-- Tabel batas fungsi keanggotaan dan grafik SVG fungsi keanggotaan 5 variabel
-- Kenapa fuzzy, bukan if-else (contoh kelembapan 56,9% vs 57,1%)
-- Sistem bertingkat 45 aturan (tabel 9 aturan kekeringan, 27 aturan cuaca api, 9 aturan risiko)
-- Inferensi Mamdani (MIN, MAX, centroid) dan himpunan output 3 kelas dan 4 kelas
-- Dua contoh hitungan langkah demi langkah yang sama dengan `riset/uji_referensi.csv`
-- Peta hari paling aman vs paling berisiko 2026 (notebook G2), keterbatasan, dan tautan ke Tentang
+- Empat data cuaca, FWI, dan kerawanan lokasi beserta alasan pemilihannya
+- Tabel batas dan grafik SVG fungsi keanggotaan 2 masukan
+- Kenapa fuzzy, bukan batas kaku (contoh FWI 6,4 vs 6,6)
+- Tabel 9 aturan
+- Inferensi Mamdani (MIN, MAX, centroid) dan himpunan output 4 kelas
+- Dua contoh hitungan langkah demi langkah, keterbatasan, dan tautan ke Tentang
 
 ### Halaman Tentang (`tentang.html`)
 
 - Penjelasan fuzzy Mamdani secara intuitif dan non-teknis, dengan tautan ke Cara Kerja
 - Atribusi sumber data (Open-Meteo dan NASA FIRMS)
-- Ringkasan validasi ilmiah model (AUC 0,802) beserta grafik: titik panas per kelas (E6), AUC tiga metode (F2), kurva ROC (H1), matriks kebingungan (H2), porsi hari vs titik panas (H3), AUC per tahun (H5), serta ambang alarm (H4) dan deret harian 2026 (G3) di bagian yang bisa dibuka-tutup
+- Ringkasan hasil uji model (AUC 0,877): titik panas per kelas, porsi kejadian, AUC metode, ambang BMKG, per tahun, dan jeda hari
 - Informasi pengembang dan kontak resmi
 
-Kedua halaman memakai tata letak artikel: lebar konten sekitar 960 px dengan daftar isi sticky di kiri pada layar di atas 1024 px, dan satu kolom di HP. Angka grafik dibaca dari `data/validasi.json`, `data/cara_kerja.json`, dan `data/contoh_hitung.json` (disalin dari output notebook oleh `python/ekstrak_riset.py`). Gambar yang datanya tidak ada di repo disimpan di `img/riset/`.
+Kedua halaman memakai tata letak artikel: lebar konten sekitar 960 px dengan daftar isi sticky di kiri pada layar di atas 1024 px, dan satu kolom di HP. Angka grafik dibaca dari `data/validasi.json`, `data/cara_kerja.json`, dan `data/contoh_hitung.json` (dibuat oleh `python/buat_data_halaman.py`).
 
 ## 7. Spesifikasi Data (`data/risiko.json`)
 
@@ -198,6 +197,8 @@ File ini adalah kontrak utama antara backend (Python) dan frontend (HTML/JS). Se
 | `hujan` | Number | mm | Total curah hujan harian |
 | `angin` | Number | km/jam | Kecepatan angin maksimum harian |
 | `hari_tanpa_hujan` | Number | hari | Jumlah hari berturut-turut dengan hujan kurang dari 3 mm |
+| `fwi` | Number | indeks | Fire Weather Index hari itu |
+| `kerawanan` (di tingkat titik) | Number | % | Persentase hari bertitik panas, Maret 2019 sampai Desember 2022 |
 
 ## 8. Kebutuhan Non-Fungsional
 
@@ -207,7 +208,7 @@ File ini adalah kontrak utama antara backend (Python) dan frontend (HTML/JS). Se
 | Aksesibilitas seluler | Layout adaptif, tombol mudah disentuh di layar HP |
 | Inklusivitas UI | Teks kelas risiko ditampilkan berdampingan dengan warna (untuk buta warna) |
 | Keandalan data | Pakai data cache terakhir kalau API atau eksekusi otomatis gagal |
-| Integritas algoritma | Batas fungsi keanggotaan, ambang hujan 3 mm, dan 45 aturan fuzzy harus sama persis dengan riset dasar |
+| Integritas algoritma | Batas fungsi keanggotaan, ambang hujan 3 mm, dan 9 aturan fuzzy harus sama persis dengan riset dasar |
 | Efisiensi biaya | Tanpa biaya operasional (GitHub Pages, GitHub Actions, Open-Meteo) |
 | Bahasa dan konten | Bahasa Indonesia yang komunikatif, tanpa istilah teknis rumit di halaman utama |
 | Transparansi | Ada disclaimer bahwa skor adalah potensi berbasis cuaca, bukan kepastian kejadian |
@@ -233,7 +234,7 @@ File ini adalah kontrak utama antara backend (Python) dan frontend (HTML/JS). Se
 | Frontend UI | HTML5, CSS3, Vanilla JS | Sederhana, cepat, tanpa framework |
 | Peta interaktif | Leaflet.js | Ringan, open-source, cukup untuk 203 grid |
 | Data cuaca | Open-Meteo Forecast API | Gratis untuk non-komersial, variabelnya sesuai riset |
-| Pemrosesan backend | Python (pandas, numpy, scikit-fuzzy) | Satu lingkungan dengan notebook riset |
+| Pemrosesan backend | Python (pandas, numpy) | Satu lingkungan dengan notebook riset |
 | Otomasi | GitHub Actions | Menjalankan Python tiap hari dan commit JSON baru |
 | Hosting web | GitHub Pages | Gratis, terhubung langsung ke repo |
 
@@ -258,15 +259,15 @@ web-karhutla-kaltim/
 │   ├── risiko.json         (output harian)
 │   ├── grid_kaltim.csv     (koordinat 203 titik)
 │   ├── validasi.json       (angka grafik validasi dari notebook)
-│   ├── cara_kerja.json     (batas fungsi keanggotaan dan 45 aturan dari notebook)
+│   ├── cara_kerja.json     (batas himpunan dan 9 aturan)
 │   └── contoh_hitung.json  (dua contoh hitungan fuzzy)
-├── img/riset/              (gambar notebook: ROC, peta 2026, deret harian)
 ├── docs/
 │   └── PRD.md
 ├── python/
 │   ├── fuzzy_karhutla.py   (Rahmat)
 │   ├── ambil_prakiraan.py  (Rahmat)
-│   └── ekstrak_riset.py    (Rahmat, salin angka dan gambar notebook)
+│   ├── fwi.py              (Rahmat)
+│   └── buat_data_halaman.py (Rahmat, susun data halaman penjelasan)
 └── .github/workflows/
     └── perbarui.yml        (Rahmat)
 ```
@@ -301,7 +302,7 @@ Hosting cadangan: mini-PC server lokal milik Rahmat, kalau suatu saat butuh kont
 - **Sifat informasi:** hasilnya tingkat potensi bahaya cuaca, bukan prediksi pasti lokasi titik api.
 - **Lisensi API:** pemakaian Open-Meteo harus sesuai ketentuan kuota non-komersial.
 - **Hari tanpa hujan:** dihitung dari riwayat cuaca ditambah prakiraan, dengan ambang hujan 3 mm.
-- **Konsistensi parameter:** 45 aturan inferensi dan batas variabel harus identik dengan studi awal.
+- **Konsistensi parameter:** 9 aturan inferensi dan batas himpunan harus identik dengan notebook riset.
 - **Akurasi jangka panjang:** prakiraan H+4 sampai H+7 menurun secara alami, jadi harus dijelaskan di UI.
 - **Pengembangan akademis:** web ini jadi bahan Paper 2 (penerapan sistem dan uji usabilitas).
 

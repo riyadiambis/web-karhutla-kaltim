@@ -1,6 +1,6 @@
 # Web Peringatan Dini Risiko Karhutla Kalimantan Timur
 
-Web statis yang menyajikan sistem peringatan dini **risiko** kebakaran hutan dan lahan (karhutla) harian di Kalimantan Timur. Sistem ini mengevaluasi tingkat kerentanan lingkungan berdasarkan dinamika parameter meteorologis, **bukan** meramalkan atau memastikan kejadian kebakaran secara deterministik.
+Web statis yang menyajikan sistem peringatan dini **risiko** kebakaran hutan dan lahan (karhutla) harian di Kalimantan Timur. Sistem ini mengevaluasi tingkat kerentanan lingkungan berdasarkan cuaca harian dan riwayat titik panas di tiap lokasi, **bukan** meramalkan atau memastikan kejadian kebakaran secara deterministik.
 
 ---
 
@@ -12,35 +12,31 @@ Web statis yang menyajikan sistem peringatan dini **risiko** kebakaran hutan dan
   - **Hari Ini:** Kondisi berjalan saat ini (otomatis terpilih saat halaman pertama kali dibuka berdasarkan zona waktu WITA).
   - **H+1 s.d. H+7:** Prakiraan potensi risiko ke depan, dilengkapi label pengingat *"Perkiraan kasar, bisa berubah"* untuk rentang H+4 sampai H+7.
 - **Mode "Peta Saja":** Tombol kontrol di pojok peta untuk menyembunyikan atau menampilkan lapisan grid kapan saja. Pilihan pengguna disimpan otomatis di peramban via `localStorage`.
-- **Detail Cuaca Tiap Grid:** Klik atau sentuh kotak grid untuk menyorot area dan membuka modal berisi skor risiko (0–100), kelas risiko, suhu maksimum, kelembapan minimum, curah hujan, kecepatan angin, dan deret hari tanpa hujan.
+- **Detail Cuaca Tiap Grid:** Klik atau sentuh kotak grid untuk menyorot area dan membuka modal berisi skor risiko (0–100), kelas risiko, suhu maksimum, kelembapan minimum, curah hujan, kecepatan angin, Fire Weather Index, dan riwayat titik panas.
 - **Ringkasan Wilayah & Tabel Kabupaten/Kota:** Menampilkan distribusi titik per kelas risiko, rekomendasi tindakan preventif sesuai kelas risiko tertinggi se-provinsi, serta tabel rekapitulasi rerata skor dan kelas puncak untuk setiap kabupaten/kota dengan fitur pencarian interaktif.
 - **Halaman Peta Risiko (`peta-risiko.html`):** Peta layar penuh dengan kontrol pilih tanggal, filter kelas bahaya (Rendah, Sedang, Tinggi, Sangat Tinggi), mode peta saja, dan panel detail cuaca tiap titik beserta tombol bagikan ke WhatsApp.
-- **Halaman Cara Kerja (`cara-kerja.html`) & 5 Halaman Detail Teknis:** Ringkasan alur 4 langkah, skala indeks bahaya 0 sampai 100, perbandingan batas kaku vs fuzzy bertahap, serta tautan ke 5 halaman detail teknis (`detail-lima-data-cuaca.html`, `detail-cara-menilai-tingkat.html`, `detail-45-aturan.html`, `detail-contoh-hitungan.html`, `detail-hasil-uji-satelit.html`).
-- **Halaman Tentang (`tentang.html`):** Ringkasan hasil uji terhadap 57.105 titik panas satelit NASA FIRMS (2019 sampai 2026), grafik titik panas per kelas, metrik utama, keterbatasan operasional, tim pengembang, dan tautan repositori.
+- **Halaman Cara Kerja (`cara-kerja.html`) & 5 Halaman Detail Teknis:** Ringkasan alur 4 langkah, skala indeks bahaya 0 sampai 100, perbandingan batas kaku vs fuzzy bertahap, serta tautan ke 5 halaman detail teknis (`detail-data-masukan.html`, `detail-cara-menilai-tingkat.html`, `detail-sembilan-aturan.html`, `detail-contoh-hitungan.html`, `detail-hasil-uji-satelit.html`).
+- **Halaman Tentang (`tentang.html`):** Ringkasan hasil uji terhadap titik panas satelit NASA FIRMS (2023 sampai 2026), grafik titik panas per kelas, metrik utama, keterbatasan operasional, tim pengembang, dan tautan repositori.
 
 ---
 
 ## Cara Kerja Singkat
 
 1. **Pengambilan Data Cuaca:** Skrip Python mengambil data cuaca harian dari API Open-Meteo untuk 203 koordinat grid Kaltim (suhu maksimum, kelembapan minimum, curah hujan harian, dan kecepatan angin maksimum).
-2. **Perhitungan Hari Tanpa Hujan:** Deret hari tanpa hujan dihitung berkesinambungan per titik dari riwayat 92 hari ke belakang sampai 8 hari ke depan menggunakan ambang presipitasi 3 mm (hujan < 3 mm menambah akumulasi hari kering, hujan $\ge$ 3 mm mereset hitungan ke 0).
-3. **Inferensi Fuzzy Mamdani Bertingkat:**
-   - **Tingkat 1a:** Memadukan *Curah Hujan* dan *Hari Tanpa Hujan* menghasilkan **Indeks Kekeringan** (9 aturan).
-   - **Tingkat 1b:** Memadukan *Suhu*, *Kelembapan*, dan *Kecepatan Angin* menghasilkan **Indeks Cuaca Api** (27 aturan).
-   - **Tingkat 2:** Memadukan *Indeks Kekeringan* dan *Indeks Cuaca Api* menghasilkan **Skor Risiko Karhutla** final skala 0–100 (9 aturan, implikasi MIN, agregasi MAX, defuzzifikasi centroid). Total 45 aturan. Penjelasan lengkap ada di `cara-kerja.html`.
+2. **Fire Weather Index (FWI):** Keempat data cuaca digabung menjadi FWI. Kondisi FFMC, DMC, dan DC hari ini bergantung pada hari sebelumnya, jadi nilai terakhir disimpan di `data/kondisi_fwi.json` dan disambung pada pembaruan berikutnya. Jeda pembaruan sampai sekitar 88 hari masih bisa disambung dari riwayat Open-Meteo.
+3. **Fuzzy Mamdani 9 Aturan:** ln(1 + FWI) dan kerawanan lokasi masing-masing dinilai rendah, sedang, atau tinggi, lalu digabung dengan 9 aturan (MIN, MAX, centroid) menjadi skor 0 sampai 100. Penjelasan lengkap ada di `cara-kerja.html`.
 4. **Penyimpanan Data Ringkas:** Hasil kalkulasi disimpan ke file statis `data/risiko.json` tanpa indentasi (format ringkas ~299 KB) untuk menjamin pemuatan cepat di peramban.
 5. **Penyajian di Peta:** Antarmuka web statis (Leaflet.js + Vanilla JS) membaca `data/risiko.json` secara asinkron dan merender grid risiko di peramban tanpa memerlukan server backend dinamis.
 
 ---
 
-## Hasil Validasi Empiris
+## Hasil Validasi
 
-Validasi kuantitatif dilakukan dengan membandingkan skor risiko terhadap riwayat titik panas (*hotspot*) NASA FIRMS (sensor MODIS & VIIRS) di seluruh Kalimantan Timur periode 2019–2026:
+Batas dan kerawanan lokasi disusun dari data 2019 sampai 2022, lalu diuji terhadap titik panas VIIRS periode 1 Januari 2023 sampai 20 September 2026:
 
-- **Kemampuan Diskriminasi Model:** Mencapai **AUC-ROC 0,802** pada resolusi 0,25 derajat (203 titik).
-- **Konsistensi Tahunan:** Model fuzzy unggul konsisten atas *baseline* pada seluruh **8 dari 8 tahun evaluasi**.
-- **Tangkapan Titik Panas:** Sebanyak **72,9% titik panas** FIRMS historis berhasil terdeteksi jatuh pada hari-hari ketika model mengeluarkan status alarm risiko (kelas Tinggi atau Sangat Tinggi).
-- *Catatan Metodologis:* Hasil validasi ini mencerminkan korelasi kondisi atmosferik terhadap kemunculan titik panas, dan harus diinterpretasikan secara bijak sebagai indikator potensi bahaya lingkungan, bukan kepastian terbakarnya suatu titik.
+- **AUC 0,877**, dibanding FWI 0,818, versi lama 45 aturan 0,802, dan gradient boosting 0,886.
+- **Kelas Tinggi dan Sangat Tinggi** mencakup 8,5% pengamatan dan memuat sekitar 52% kejadian titik panas, dengan presisi sekitar 26%.
+- **Batasan:** data uji pernah dilihat saat pengembangan, dan pengujian memakai cuaca ERA5, bukan prakiraan Open-Meteo yang dipakai harian. Skor adalah potensi bahaya, bukan kepastian kebakaran.
 
 ---
 
@@ -52,34 +48,44 @@ web-karhutla-kaltim/
 ├── peta-risiko.html                  # Peta risiko layar penuh dengan filter kelas bahaya dan panel detail
 ├── cara-kerja.html                   # Ringkasan alur kerja metode fuzzy dan navigasi ke 5 halaman detail
 ├── tentang.html                      # Ringkasan kredibilitas validasi, keterbatasan, dan tim pengembang
-├── detail-lima-data-cuaca.html       # Detail teknis 1: lima variabel cuaca harian dan istilah singkat
+├── detail-data-masukan.html          # Detail teknis 1: cuaca harian, FWI, dan kerawanan lokasi
 ├── detail-cara-menilai-tingkat.html  # Detail teknis 2: fungsi keanggotaan, batas persentil, inferensi Mamdani
-├── detail-45-aturan.html             # Detail teknis 3: hierarki dua tingkat dan tabel 45 aturan JIKA-MAKA
+├── detail-sembilan-aturan.html       # Detail teknis 3: tabel 9 aturan JIKA-MAKA
+├── detail-lima-data-cuaca.html, detail-45-aturan.html  # Pengalihan dari alamat lama
 ├── detail-contoh-hitungan.html       # Detail teknis 4: dua contoh hitungan langkah demi langkah
 ├── detail-hasil-uji-satelit.html     # Detail teknis 5: grafik dan metrik lengkap uji titik panas NASA FIRMS
 ├── pratinjau.html                    # Halaman acuan data lokal untuk verifikasi cepat
 ├── css/
+│   ├── tema.css                      # Tema bersama semua halaman (putih, navy, mint, jingga)
+│   ├── beranda.css                   # Beranda: kartu utama, wajah tiap hari, anjuran, peringkat wilayah, peta
 │   ├── gaya.css                      # Desain antarmuka utama, peta, beranda, dan responsivitas
 │   └── artikel.css                   # Gaya khusus halaman Cara Kerja, Tentang, dan 5 halaman detail teknis
 ├── js/
 │   ├── peta.js                       # Logika peta Leaflet, interaksi grid, tombol tanggal, filter, dan panel detail
 │   ├── tabel.js                      # Status utama, distribusi kelas, grafik tren 7 hari, rekap wilayah, dan anjuran
-│   └── grafik.js                     # Grafik SVG riset, tabel aturan/contoh, animasi, dan lightbox
+│   └── grafik.js                     # Grafik SVG riset, tabel aturan/contoh, dan animasi
 ├── data/
-│   ├── grid_kaltim.csv               # Daftar 203 titik koordinat (resolusi 0,25°) se-Kaltim
+│   ├── grid_kaltim.csv               # 203 titik koordinat (0,25°) dan kerawanan lokasi (proporsi hari bertitik panas, Maret 2019-2022)
 │   ├── risiko.json                   # Output data risiko 11 hari (H-3 s.d. H+7) untuk visualisasi
-│   ├── validasi.json                 # Angka grafik validasi, disalin dari output notebook
-│   ├── cara_kerja.json               # Batas fungsi keanggotaan dan tabel 45 aturan dari notebook
-│   └── contoh_hitung.json            # Dua contoh hitungan fuzzy (dicek terhadap riset/uji_referensi.csv)
-├── img/riset/                        # Gambar notebook yang datanya tidak ada di repo (ROC, peta 2026, deret harian)
+│   ├── kondisi_fwi.json              # FFMC, DMC, DC terakhir tiap titik, disambung pada pembaruan berikutnya
+│   ├── validasi.json                 # Angka hasil uji, dibaca dari notebook
+│   ├── cara_kerja.json               # Batas himpunan dan 9 aturan dari mesin fuzzy
+│   └── contoh_hitung.json            # Dua contoh hitungan dari mesin yang sama
+├── pustaka/leaflet/                  # Leaflet 1.9.4, disimpan sendiri supaya tidak bergantung CDN
+├── huruf/                           # Poppins (SIL OFL 1.1)
+├── img/pesut/                        # Pesut Mahakam, diolah dari ilustrasi SERA-KALTIM
+├── img/ilustrasi/                    # Gambar kartu anjuran dan Cara Kerja (SVG)
 ├── python/
-│   ├── fuzzy_karhutla.py             # Mesin inferensi fuzzy Mamdani 45 aturan (standar riset)
+│   ├── fwi.py                        # Persamaan Fire Weather Index (Van Wagner, 1987)
+│   ├── fuzzy_karhutla.py             # Mesin fuzzy Mamdani 9 aturan
 │   ├── ambil_prakiraan.py            # Pipeline pengambilan API Open-Meteo & penulisan risiko.json
-│   ├── ekstrak_riset.py              # Salin angka & gambar notebook ke data/ dan img/riset/ (butuh Pillow)
-│   └── uji_konsistensi.py            # Uji otomatis kesesuaian numerik Python vs notebook riset
+│   ├── buat_data_halaman.py          # Susun data halaman penjelasan dari mesin dan notebook
+│   └── uji_konsistensi.py            # Uji persamaan FWI, sambungan harian, dan skor fuzzy
 ├── riset/
-│   ├── fuzzy-mamdani-karhutla-kaltim.ipynb  # Notebook riset dasar validasi 0,25 derajat
-│   ├── uji_referensi.csv             # Data acuan uji regresi fuzzy
+│   ├── fuzzy-fwi-karhutla-kaltim.ipynb  # Notebook riset model 9 aturan
+│   ├── ringkasan_uji_kebenaran.txt   # Hasil uji label ketat, ambang BMKG, dan area terbakar
+│   ├── fuzzy-mamdani-karhutla-kaltim.ipynb  # Arsip: notebook versi 45 aturan
+│   ├── uji_referensi.csv             # Arsip: acuan versi 45 aturan
 │   └── uji_urutan.csv                # Data acuan uji urutan hari tanpa hujan
 ├── docs/
 │   ├── PRD.md                        # Spesifikasi produk lengkap (Product Requirements Document)
@@ -103,7 +109,7 @@ pip install -r requirements.txt
 
 ### 2. Jalankan Uji Konsistensi Numerik
 
-Pastikan logika kalkulasi fuzzy dan deret hari tanpa hujan identik 100% dengan notebook riset:
+Pastikan persamaan FWI, sambungan harian, dan skor fuzzy masih benar:
 
 ```bash
 python python/uji_konsistensi.py
@@ -112,7 +118,7 @@ python python/uji_konsistensi.py
 
 ### 3. Perbarui Data Prakiraan Cuaca
 
-Jalankan pengambil data untuk memperbarui `data/risiko.json`:
+Jalankan pengambil data untuk memperbarui `data/risiko.json` dan `data/kondisi_fwi.json`:
 
 ```bash
 # Uji coba tanpa menulis file (opsional)

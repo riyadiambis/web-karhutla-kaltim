@@ -13,7 +13,7 @@ Kalau ada yang bertentangan antara permintaan dan PRD, tanya dulu, jangan langsu
 ## Stack (jangan diganti)
 
 - HTML5, CSS3, Vanilla JavaScript
-- Peta: Leaflet.js (boleh lewat CDN)
+- Peta: Leaflet.js 1.9.4 di `pustaka/leaflet/` (jangan lewat CDN, halaman memakai Content-Security-Policy)
 - DILARANG: framework (React, Vue, dll), bundler, npm build step, dan library berat
 - Web harus bisa jalan sebagai file statis di GitHub Pages
 
@@ -23,7 +23,7 @@ Kalau ada yang bertentangan antara permintaan dan PRD, tanya dulu, jangan langsu
 |---|---|
 | `js/peta.js`, bagian peta di `index.html` | Fahri (Pengembang A) |
 | `css/gaya.css`, `js/tabel.js`, `tentang.html`, bagian info di `index.html` | Pengembang B (Richo atau Husein, belum final) |
-| `python/`, `.github/`, `data/risiko.json` (isi asli) | Rahmat (JANGAN DISENTUH) |
+| `python/`, `.github/`, `data/risiko.json` dan `data/kondisi_fwi.json` (isi asli) | Rahmat (JANGAN DISENTUH) |
 | `pratinjau.html` | Rahmat (acuan, boleh dibaca dan ditiru logikanya, jangan diedit) |
 
 Hanya edit file milik peran yang sedang dikerjakan, supaya tidak bentrok saat merge.
@@ -33,7 +33,9 @@ Hanya edit file milik peran yang sedang dikerjakan, supaya tidak bentrok saat me
 - Frontend membaca `data/risiko.json` lewat `fetch`.
 - JANGAN ubah struktur JSON. Kalau butuh field baru, minta persetujuan tim dulu.
 - `data/risiko.json` sudah berisi data ASLI dan diperbarui otomatis setiap hari sekitar 05.30 WITA oleh GitHub Actions (commit dari github-actions[bot]).
-- JANGAN edit `data/risiko.json` secara manual. Selalu `git pull --rebase` sebelum mulai kerja dan sebelum push, karena bot commit setiap hari.
+- JANGAN edit `data/risiko.json` dan `data/kondisi_fwi.json` secara manual. Berkas kondisi menyimpan FFMC, DMC, dan DC terakhir tiap titik; kalau hilang, FWI dihitung ulang dari nilai awal.
+- Angka halaman penjelasan (`validasi.json`, `cara_kerja.json`, `contoh_hitung.json`) dibuat oleh `python python/buat_data_halaman.py`, jangan diketik tangan.
+- Selalu `git pull --rebase` sebelum mulai kerja dan sebelum push, karena bot commit setiap hari.
 - Nama kabupaten di data sudah berspasi (contoh "Kutai Kartanegara"). Saat ini ada 8 kabupaten/kota: Balikpapan, Berau, Kutai Barat, Kutai Kartanegara, Kutai Timur, Paser, Penajam Paser Utara, Samarinda.
 - Kalau `fetch` gagal, tampilkan pesan ramah ("Data belum bisa dimuat, coba lagi nanti"), jangan biarkan halaman kosong atau error.
 
@@ -42,21 +44,21 @@ Struktur singkat:
 ```
 diperbarui: string ISO 8601 (WITA)
 tanggal: array string tanggal
-titik[]: id, lat, lon, kabupaten, prakiraan[]
-prakiraan[]: tanggal, skor (0-100), kelas, suhu, kelembapan, hujan, angin, hari_tanpa_hujan
+titik[]: id, lat, lon, kabupaten, kerawanan (% hari bertitik panas 2019-2022), prakiraan[]
+prakiraan[]: tanggal, skor (0-100), kelas, suhu, kelembapan, hujan, angin, hari_tanpa_hujan, fwi
 ```
 
 ## Kelas risiko dan warna
 
 | Kelas | Skor | Warna | Teks rekomendasi |
 |---|---|---|---|
-| Rendah | 0-25 | Hijau | Kondisi aman. Tetap waspada saat membakar sampah harian. |
+| Rendah | 0-25 | Hijau | Kondisi relatif aman. Tetap jangan membakar lahan atau sampah. |
 | Sedang | 25-50 | Kuning | Hindari pembakaran lahan. Pastikan sisa api padam sepenuhnya. |
 | Tinggi | 50-75 | Merah | Dilarang membakar lahan. Siapkan pasokan air dan sarana pemadam. |
 | Sangat Tinggi | 75-100 | Merah Tua | Dilarang total membakar. Laporkan kemunculan asap/api ke petugas. |
 
 Saran kode warna (boleh disesuaikan, tapi harus SAMA di peta, legenda, tabel, dan ringkasan):
-- Rendah `#2e9e4f`, Sedang `#f2c230`, Tinggi `#e03b2f`, Sangat Tinggi `#8b1a1a`
+- Rendah `#3A9D5D`, Sedang `#F2C94C`, Tinggi `#E46A2E`, Sangat Tinggi `#9B1C1C` (sumber: `css/gaya.css`)
 
 Teks `kelas` dari JSON dipakai apa adanya sebagai acuan. Hitung ulang kelas dari skor hanya kalau memang diminta.
 
@@ -64,7 +66,7 @@ Teks `kelas` dari JSON dipakai apa adanya sebagai acuan. Hitung ulang kelas dari
 
 1. Peta Leaflet dengan 203 grid berwarna sesuai kelas
 2. Tombol tanggal H-3 sampai H+7 yang mengganti warna peta
-3. Klik grid memunculkan modal: skor, kelas, suhu, kelembapan, hujan, angin, hari tanpa hujan
+3. Klik grid memunculkan modal: skor, kelas, suhu, kelembapan, hujan, angin, FWI, riwayat titik panas
 4. Ringkasan hari ini: jumlah titik per kelas
 5. Kotak rekomendasi aksi sesuai kelas TERTINGGI di hari yang dipilih
 6. Tabel kabupaten/kota: kelas tertinggi dan rerata skor
@@ -80,7 +82,7 @@ Tambahan (kerjakan setelah yang wajib): filter pencarian di tabel dan layout res
 - Mobile first. Target sentuh tombol cukup besar, tidak ada scroll horizontal di HP.
 - Target load kurang dari 3 detik di jaringan seluler.
 - Untuk H+4 sampai H+7, tampilkan catatan kecil bahwa akurasi prakiraan menurun.
-- Wajib ada disclaimer: skor adalah potensi bahaya berbasis cuaca, BUKAN kepastian kebakaran.
+- Wajib ada disclaimer: skor adalah potensi bahaya dari cuaca dan riwayat lokasi, BUKAN kepastian kebakaran.
 
 ## Cara menjalankan lokal
 
@@ -106,4 +108,5 @@ Untuk melihat contoh tampilan data, buka `http://localhost:8000/pratinjau.html`.
 - Jangan mengganti stack atau menambah dependency tanpa izin.
 - Jangan mengubah skema `risiko.json`.
 - Jangan menyentuh `python/` dan `.github/`.
-- Jangan mengubah angka-angka riset (45 aturan fuzzy, ambang hujan 3 mm, AUC 0,802) di teks halaman Tentang.
+- Jangan mengubah angka-angka riset (9 aturan fuzzy, batas himpunan, AUC 0,877) tanpa hasil uji baru di `riset/`.
+- Jangan menulis bahwa sistem ini mengungguli BMKG atau gradient boosting. Klaim yang aman: mendekati pembelajaran mesin, dan menangkap lebih banyak kejadian daripada ambang kelas FWI BMKG pada jumlah alarm yang sama (ambang itu tidak memuat informasi lokasi).

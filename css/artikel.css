@@ -35,8 +35,6 @@
 .breadcrumb .aktif {
   color: var(--primary);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 .link-kembali {
   display: inline-flex;
@@ -99,8 +97,6 @@
 .sub-label {
   font-size: 0.72rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--redam);
 }
 .nomor-bab {
@@ -241,8 +237,6 @@
   color: var(--primary);
   font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 .badge-kategori .titik {
   width: 6px;
@@ -293,8 +287,6 @@
   border-radius: 4px;
   font-size: 0.72rem;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
   margin-bottom: 8px;
 }
 .kotak-ringkas.navy .badge-ringkas {
@@ -563,8 +555,6 @@
 .bp-teks small {
   display: block;
   font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--redam);
   font-weight: 700;
 }

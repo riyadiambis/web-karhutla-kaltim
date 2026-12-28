@@ -2,284 +2,59 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B2A42">
+<meta name="theme-color" content="#16325C">
 <title>Tentang | Peringatan Dini Risiko Karhutla Kaltim</title>
 <meta name="description" content="Tentang sistem peringatan dini karhutla Kaltim dan validasi empiris model terhadap data satelit NASA FIRMS.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/gaya.css">
+<link rel="stylesheet" href="css/gaya.css?v=9">
 <link rel="stylesheet" href="css/artikel.css">
-<script>
-  /* Pengalihan tautan hash lama */
-  (function () {
-    var hash = window.location.hash;
-    var petaHash = {
-      "#percaya": "detail-hasil-uji-satelit.html",
-      "#evaluasi": "detail-hasil-uji-satelit.html"
-    };
-    if (hash && petaHash[hash]) {
-      window.location.replace(petaHash[hash]);
-    }
-  })();
-</script>
+<script src="js/alih.js"></script>
+<link rel="stylesheet" href="css/tema.css?v=13">
 </head>
-<body data-data="validasi">
-<!-- 1. Header & Navigasi Utama -->
-<header class="kepala-beranda">
-  <p class="strip-info">Sistem riset Informatika Universitas Mulawarman. Bukan pengganti peringatan resmi BMKG atau BPBD.</p>
-  <div class="nav-beranda">
-    <div class="bungkus baris-nav">
-      <a class="merek-beranda" href="index.html" aria-label="Karhutla Kaltim, Beranda">
-        <span class="logo-beranda" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="#F2C94C">
-            <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.61 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/>
-          </svg>
-        </span>
-        <span class="merek-teks">
-          <b>Karhutla Kaltim</b>
-          <small class="sub-desktop">SISTEM PERINGATAN DINI</small>
-          <small class="sub-mobile">Tentang</small>
-        </span>
-      </a>
-      <nav class="menu-beranda" aria-label="Menu utama">
-        <a href="index.html">Beranda</a>
-        <a href="peta-risiko.html">Peta Risiko</a>
-        <a href="cara-kerja.html">Cara Kerja</a>
-        <a href="tentang.html" class="aktif" aria-current="page">Tentang</a>
-      </nav>
-    </div>
-  </div>
-</header>
-
-<main class="bungkus" style="padding-top: 24px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 32px;">
-  <!-- SECTION 1: HERO (Validasi Empiris & Akurasi) -->
-  <section class="hero-tentang">
-    <div class="badge-kategori">
-      <span class="titik"></span>
-      <span>Validasi Empiris &amp; Metrik Akurasi</span>
-    </div>
-    <h1 style="margin: 0; font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; color: var(--primary); letter-spacing: -0.02em;">
-      Seberapa bisa dipercaya?
-    </h1>
-    <p style="margin: 0; font-size: 1.05rem; color: var(--redam); line-height: 1.5;">
-      Kami menguji sistem ini dengan <b style="font-family: var(--font-mono); color: var(--primary);">57.105</b> titik panas dari satelit NASA selama 2019 sampai 2026.
-    </p>
-    <div class="ht-chips">
-      <div class="chip-fakta">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        <span>Titik panas VIIRS NASA FIRMS</span>
-      </div>
-      <div class="chip-fakta">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span>2019 sampai 2026</span>
-      </div>
-      <div class="chip-fakta">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2c1 4-3 5-3 9a4 4 0 0 0 8 0c0-2-1-3-1-5 3 2 5 5 5 9a9 9 0 0 1-18 0c0-6 5-8 9-13z"/></svg>
-        <span>Kalimantan Timur</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 2: GRAFIK KORELASI TINGKAT BAHAYA (e6 dari validasi.json) -->
-  <section class="kartu-dok">
-    <div class="kartu-dok-kepala">
-      <div>
-        <span class="sub-label">Korelasi Tingkat Bahaya</span>
-        <h2 class="kartu-dok-judul" style="margin-top: 4px;">Makin merah, makin sering muncul api</h2>
-        <p class="kartu-dok-sub">Frekuensi harian deteksi titik panas NASA FIRMS pada setiap kelas risiko model cuaca.</p>
-      </div>
-      <span class="kartu-dok-badge">57.105 Titik Panas</span>
-    </div>
-
-    <!-- Grafik SVG Dinamis e6 dari validasi.json -->
-    <div class="grafik" data-grafik="e6"></div>
-
-    <div style="background: var(--s-container); border-left: 3px solid var(--tautan); border-radius: var(--r); padding: 12px 16px; margin-top: 16px; font-size: 0.88rem; line-height: 1.45;">
-      <b style="color: var(--primary); display: block; margin-bottom: 2px;">Di kelas Sangat Tinggi, sekitar 29 dari 100 hari ditemukan titik panas.</b>
-      <span style="color: var(--redam);">Peluang munculnya titik panas di kelas Sangat Tinggi sekitar 41 kali lipat dibanding kelas Rendah (28,93% berbanding 0,70%).</span>
-    </div>
-  </section>
-
-  <!-- SECTION 3: 3 KARTU METRIK KUNCI -->
-  <section style="display: flex; flex-direction: column; gap: 14px;">
-    <div class="grid-tiga-metrik">
-      <!-- Metrik 1 -->
-      <div class="kartu-metrik">
-        <div>
-          <div class="km-atas">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--tautan)" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span class="kartu-dok-badge">2019-2026</span>
-          </div>
-          <div class="km-angka">8 dari 8 tahun</div>
-          <p>lebih baik dari cara sederhana (if-else tegas dan hari tanpa hujan saja)</p>
-        </div>
-      </div>
-
-      <!-- Metrik 2 -->
-      <div class="kartu-metrik">
-        <div>
-          <div class="km-atas">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--tautan)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
-            <span class="kartu-dok-badge">Status alarm</span>
-          </div>
-          <div class="km-angka">72,9%</div>
-          <p>Titik api muncul saat status berada pada kelas Tinggi atau Sangat Tinggi.</p>
-        </div>
-      </div>
-
-      <!-- Metrik 3 -->
-      <div class="kartu-metrik">
-        <div>
-          <div class="km-atas">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--tautan)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span class="kartu-dok-badge">Pembaruan</span>
-          </div>
-          <div class="km-angka" style="font-size: 1.5rem;">Setiap pagi</div>
-          <p>diperbarui otomatis setiap pagi</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tautan Aksi ke Laporan Uji Lengkap -->
-    <a class="link-aksi-uji" href="detail-hasil-uji-satelit.html">
-      <span>Lihat hasil uji lengkap dan tabel konfusi metrik</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </a>
-  </section>
-
-  <!-- SECTION 4: YANG PERLU DIINGAT (3 Keterbatasan Operasional Sesuai Desain) -->
-  <section id="batasan" class="kartu-diingat">
-    <div class="kd-kepala">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--tautan)" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      <div>
-        <h3>Yang Perlu Diingat</h3>
-        <span class="sub-label">Keterbatasan Operasional</span>
-      </div>
-    </div>
-    <div class="grid-tiga-diingat">
-      <div class="kd-item">
-        <div class="kd-item-judul">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
-          <span>Parameter Cuaca</span>
-        </div>
-        <p>Sistem hanya membaca cuaca, bukan sumber api.</p>
-      </div>
-
-      <div class="kd-item">
-        <div class="kd-item-judul">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
-          <span>Resolusi Spasial</span>
-        </div>
-        <p>Satu kotak mewakili area sekitar 28 km.</p>
-      </div>
-
-      <div class="kd-item">
-        <div class="kd-item-judul">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <span>Rentang Prakiraan</span>
-        </div>
-        <p>Prakiraan 4 hari ke depan atau lebih masih kasar.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 5: TIM PENGEMBANG (Sesuai Koreksi 2) -->
-  <section id="pengembang" class="kartu-dok">
-    <div class="kartu-dok-kepala">
-      <div>
-        <span class="sub-label">Personil Penelitian</span>
-        <h2 class="kartu-dok-judul" style="margin-top: 4px;">Tim Pengembang</h2>
-      </div>
-    </div>
-    <div class="grid-tim-peneliti">
-      <div class="kartu-tim">
-        <div class="avatar-tim">RR</div>
-        <div>
-          <h4>Rahmat Riyadi</h4>
-          <p>Data, model fuzzy, dan otomasi</p>
-        </div>
-      </div>
-      <div class="kartu-tim">
-        <div class="avatar-tim">FH</div>
-        <div>
-          <h4>Fahri</h4>
-          <p>Peta interaktif</p>
-        </div>
-      </div>
-      <div class="kartu-tim">
-        <div class="avatar-tim">RH</div>
-        <div>
-          <h4>Richo / Husein</h4>
-          <p>Antarmuka dan informasi</p>
-        </div>
-      </div>
-    </div>
-    <div class="afiliasi-teks" style="margin-top: 16px;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-      <span>Program Studi Informatika, Universitas Mulawarman</span>
-    </div>
-  </section>
-
-  <!-- SECTION 6: UNTUK PENELITI (Sains Terbuka) -->
-  <section class="kartu-dok">
-    <div class="kartu-dok-kepala">
-      <div>
-        <span class="sub-label">Sains Terbuka &amp; Replikasi</span>
-        <h2 class="kartu-dok-judul" style="margin-top: 4px;">Untuk Peneliti</h2>
-      </div>
-    </div>
-    <p style="margin: 0 0 16px; font-size: 0.92rem; color: var(--redam);">
-      Data mentah, skrip model komputasi, dan modul evaluasi disediakan secara terbuka untuk diteliti ulang atau dikembangkan lebih lanjut.
-    </p>
-    <div class="grid-peneliti-links">
-      <a class="btn-peneliti" href="https://github.com/riyadiambis/web-karhutla-kaltim" target="_blank" rel="noopener noreferrer">
-        <div class="bp-kiri">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          <span>Kode sumber (GitHub)</span>
-        </div>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-      </a>
-    </div>
-  </section>
-</main>
-
-<!-- 7. Footer Standar Tiga Kolom -->
-<footer class="kaki-utama">
-  <div class="bungkus">
-    <div class="grid-kaki">
-      <div class="kolom-kaki">
-        <h4>TENTANG SITUS</h4>
-        <p>Sistem Peringatan Dini Karhutla Kaltim dikembangkan untuk pemantauan potensi kebakaran hutan dan lahan berbasis estimasi cuaca terpadu di wilayah Kalimantan Timur.</p>
-      </div>
-      <div id="sumber" class="kolom-kaki">
-        <h4>SUMBER DATA</h4>
-        <p>Prakiraan cuaca harian dari Open-Meteo. Hasil sistem diuji dengan data titik panas NASA FIRMS 2019 sampai 2026.</p>
-      </div>
-      <div class="kolom-kaki">
-        <h4>PENTING</h4>
-        <p>Skor menunjukkan potensi bahaya berdasarkan cuaca, bukan kepastian kebakaran. Untuk keadaan darurat, hubungi BPBD setempat.</p>
-      </div>
-    </div>
-    <div class="bawah-kaki">
-      <p>Samarinda, Kalimantan Timur • Informatika Universitas Mulawarman</p>
-      <p>&copy; 2026 Sistem Peringatan Dini Karhutla Kaltim</p>
-    </div>
-  </div>
-</footer>
-
-<!-- 8. Menu Tab Bawah (Khusus Layar HP) -->
-<nav class="tab-bawah" aria-label="Menu utama HP">
+<body class="hal-baca" data-data="validasi">
+<nav class="menu" aria-label="Menu utama">
+  <a class="menu-logo" href="index.html" aria-label="Karhutla Kaltim, Beranda"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="#F9A84B" aria-hidden="true"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.61 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg></span></a>
   <ul>
-    <li><a href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Beranda</span></a></li>
-    <li><a href="peta-risiko.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4-3 5-3 9a4 4 0 0 0 8 0c0-2-1-3-1-5 3 2 5 5 5 9a9 9 0 0 1-18 0c0-6 5-8 9-13z"/></svg><span>Peta Risiko</span></a></li>
-    <li><a href="cara-kerja.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3h12V9M12 12v3"/></svg><span>Cara Kerja</span></a></li>
-    <li><a href="tentang.html" class="aktif" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Tentang</span></a></li>
+    <li><a href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6 2.8 10.2a1 1 0 0 0-.3.8V20a2 2 0 0 0 2 2h4.7v-6.2h5.6V22h4.7a2 2 0 0 0 2-2v-9a1 1 0 0 0-.3-.8Z"/></svg><span>Beranda</span></a></li>
+    <li><a href="cara-kerja.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2ZM9 19.6h6V21a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1Z"/></svg><span>Cara Kerja</span></a></li>
+    <li><a href="peta-risiko.html" class="m-peta"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7.6 7.6 0 0 0-7.6 7.6C4.4 15.200 12 22 12 22s7.600-6.800 7.600-12.400A7.600 7.600 0 0 0 12 2Zm0 10.400a2.900 2.900 0 1 1 0-5.800 2.900 2.900 0 0 1 0 5.800Z"/></svg></i><span>Peta</span></a></li>
+    <li><a href="detail-hasil-uji-satelit.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="11" width="5" height="10" rx="1.600"/><rect x="9.500" y="3" width="5" height="18" rx="1.600"/><rect x="16" y="7.500" width="5" height="13.500" rx="1.600"/></svg><span>Hasil Uji</span></a></li>
+    <li><a href="tentang.html" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4.400a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3ZM13.500 17a1.500 1.500 0 0 1-3 0v-4a1.500 1.500 0 0 1 3 0Z"/></svg><span>Tentang</span></a></li>
   </ul>
 </nav>
+<header class="bilah"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="#F9A84B" aria-hidden="true"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.61 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg></span><b>Tentang</b></header>
 
-<script src="js/grafik.js"></script>
+<main class="baca">
+  <section class="pembuka"><h1>Seberapa bisa dipercaya?</h1><p>Kami mencocokkan skor sistem ini dengan titik panas satelit NASA selama 2023 sampai 2026.</p><img src="img/pesut/pesut-tenang.webp" width="620" height="613" alt=""></section>
+
+  <section class="tiga" aria-label="Angka hasil uji">
+    <div class="petak angka"><b>52%</b><p>kejadian titik panas ada di kelas Tinggi atau Sangat Tinggi, yang hanya 8,5% dari pengamatan.</p></div>
+    <div class="petak angka"><b>4 dari 4 tahun</b><p>hasilnya lebih baik daripada indeks cuaca saja dan versi lama sistem ini.</p></div>
+    <div class="petak angka"><b>26 dari 100</b><p>peringatan dua kelas teratas benar-benar disertai titik panas. Sisanya tidak.</p></div>
+  </section>
+
+  <section class="belah"><div><h2>Makin merah, makin sering muncul api</h2><p>Di kelas Tinggi, sekitar 25 dari 100 pengamatan disertai titik panas. Di kelas Rendah kurang dari 1.</p><p><a class="tombol" href="detail-hasil-uji-satelit.html">Lihat hasil uji lengkap</a></p></div><div class="grafik" data-grafik="kelas"></div></section>
+
+  <section id="batasan" aria-labelledby="t1"><h2 id="t1">Yang perlu diingat</h2><ul class="daftar">
+    <li><div><img src="img/ilustrasi/cuaca.svg" width="120" height="116" alt=""><span><b>Tidak melihat pemicu api</b>Sistem membaca cuaca dan riwayat lokasi, bukan kegiatan membakar.</span></div></li>
+    <li><div><img src="img/ilustrasi/skor.svg" width="120" height="116" alt=""><span><b>Satu kotak sekitar 28 km</b>Kondisi di dalam kotak bisa berbeda.</span></div></li>
+    <li><div><img src="img/ilustrasi/kering.svg" width="120" height="116" alt=""><span><b>Prakiraan jauh masih kasar</b>Mulai 4 hari ke depan bisa berubah.</span></div></li>
+  </ul></section>
+
+  <section id="pengembang" aria-labelledby="t2"><h2 id="t2">Tim pengembang</h2><ul class="daftar">
+    <li><div><i class="inisial" aria-hidden="true">RR</i><span><b>Rahmat Riyadi</b>Data, model fuzzy, dan otomasi</span></div></li>
+    <li><div><i class="inisial" aria-hidden="true">FH</i><span><b>Fahri</b>Peta interaktif</span></div></li>
+    <li><div><i class="inisial" aria-hidden="true">RH</i><span><b>Richo / Husein</b>Antarmuka dan informasi</span></div></li>
+    <li><a href="https://github.com/riyadiambis/web-karhutla-kaltim" target="_blank" rel="noopener noreferrer"><img src="img/ilustrasi/laporkan.svg" width="120" height="116" alt=""><span><b>Kode sumber di GitHub</b>Data, skrip, dan hasil uji terbuka</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
+  </ul></section>
+</main>
+<footer class="kaki">
+  <p>Cuaca dari <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>, titik panas dari <a href="https://firms.modaps.eosdis.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA FIRMS</a>. Skor menunjukkan potensi bahaya dari cuaca dan riwayat lokasi, bukan kepastian kebakaran.</p>
+  <p>Sistem riset Informatika Universitas Mulawarman, bukan pengganti peringatan resmi BMKG atau BPBD. Untuk keadaan darurat, hubungi BPBD setempat.</p>
+</footer>
+<script src="js/grafik.js?v=9"></script>
 </body>
 </html>

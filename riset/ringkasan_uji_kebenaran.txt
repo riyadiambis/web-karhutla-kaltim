@@ -1,0 +1,73 @@
+[label ketat]
+                                                   % ada api    AUC  AUC per grid  PR-AUC  recall %  presisi %
+label                 metode                                                                                  
+semua titik panas     Fuzzy lama                        4.21  0.802         0.790   0.165    66.020     11.858
+                      Fuzzy 45 aturan batas lebar       4.21  0.830         0.825   0.203    72.010     12.933
+                      Fuzzy 9 aturan                    4.21  0.877         0.819   0.307    78.800     14.153
+                      FWI                               4.21  0.818         0.822   0.200    68.830     12.362
+                      FWI + lokasi                      4.21  0.876         0.822   0.257    79.438     14.268
+                      Boosting (cuaca dan lokasi)       4.21  0.886         0.831   0.288    80.981     14.545
+minimal 2 titik panas Fuzzy lama                        2.16  0.830         0.817   0.108    72.466      6.673
+                      Fuzzy 45 aturan batas lebar       2.16  0.860         0.856   0.139    79.173      7.290
+                      Fuzzy 9 aturan                    2.16  0.900         0.850   0.232    85.409      7.864
+                      FWI                               2.16  0.849         0.852   0.142    76.046      7.002
+                      FWI + lokasi                      2.16  0.896         0.852   0.187    85.544      7.877
+                      Boosting (cuaca dan lokasi)       2.16  0.907         0.858   0.209    87.527      8.059
+keyakinan tinggi saja Fuzzy lama                        0.23  0.870         0.836   0.017    82.726      0.808
+                      Fuzzy 45 aturan batas lebar       0.23  0.903         0.872   0.020    88.431      0.864
+                      Fuzzy 9 aturan                    0.23  0.924         0.870   0.044    92.076      0.899
+                      FWI                               0.23  0.896         0.871   0.022    86.054      0.840
+                      FWI + lokasi                      0.23  0.912         0.871   0.034    90.491      0.884
+                      Boosting (cuaca dan lokasi)       0.23  0.923         0.872   0.031    91.601      0.895
+
+[kelas BMKG]
+               FFMC BMKG % hari  FFMC BMKG % ada api  FWI BMKG % hari  FWI BMKG % ada api
+Rendah                    66.35                 1.44            81.12                1.93
+Sedang                     9.99                 4.71            11.61                8.95
+Tinggi                     8.79                 6.43             5.41               18.15
+Sangat Tinggi             14.88                14.90             1.87               33.26
+
+[alarm BMKG vs fuzzy]
+                                       % hari alarm  recall %  presisi %
+ambang    metode                                                        
+FFMC BMKG ambang BMKG                          23.7      66.1       11.8
+          Fuzzy lama                           23.7      66.3       11.8
+          Fuzzy 45 aturan batas lebar          23.7      72.3       12.9
+          Fuzzy 9 aturan                       23.7      79.0       14.0
+          FWI                                  23.7      69.0       12.3
+          FWI + lokasi                         23.7      79.8       14.2
+          Boosting (cuaca dan lokasi)          23.7      81.3       14.4
+FWI BMKG  ambang BMKG                           7.3      38.1       22.0
+          Fuzzy lama                            7.3      33.2       19.2
+          Fuzzy 45 aturan batas lebar           7.3      40.2       23.2
+          Fuzzy 9 aturan                        7.3      48.5       28.0
+          FWI                                   7.3      38.1       22.0
+          FWI + lokasi                          7.3      44.2       25.5
+          Boosting (cuaca dan lokasi)           7.3      48.6       28.1
+
+[luas terbakar per tahun]
+       ha_terbakar
+tahun             
+2019      104300.0
+2020        5597.0
+2021         238.0
+2022          17.0
+2023       43450.0
+2024       15875.0
+
+[korelasi antar grid]
+              2019   2020   2021   2022   2023   2024
+fuzzy_lama   0.533  0.432  0.084  0.052  0.452  0.410
+fuzzy_lebar  0.521  0.437  0.083  0.043  0.450  0.420
+fuzzy_9      0.665  0.614  0.207  0.107  0.714  0.629
+fwi          0.506  0.391  0.055  0.002  0.420  0.345
+lokasi       0.618  0.605  0.211  0.107  0.683  0.635
+jumlah_api   0.838  0.539  0.191  0.099  0.736  0.668
+
+[korelasi antar tahun]
+             rata-rata korelasi  % grid positif
+fuzzy_lama                0.698         100.000
+fuzzy_lebar               0.753         100.000
+fuzzy_9                   0.233          65.432
+fwi                       0.806         100.000
+jumlah_api                0.792          98.765

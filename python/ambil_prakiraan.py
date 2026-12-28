@@ -1,9 +1,12 @@
 """Ambil prakiraan cuaca Open-Meteo, hitung risiko karhutla, tulis data/risiko.json.
 
+FWI dihitung berurutan dari hari ke hari, jadi kondisi terakhir (FFMC, DMC, DC) tiap titik
+disimpan di data/kondisi_fwi.json dan dipakai lagi pada pembaruan berikutnya.
+
 Jalankan: python python/ambil_prakiraan.py
 Coba dulu tanpa menulis file: python python/ambil_prakiraan.py --dry-run
 
-Kalau pengambilan data gagal atau hasilnya tidak valid, data/risiko.json yang lama
+Kalau pengambilan data gagal atau hasilnya tidak valid, kedua berkas yang lama
 TIDAK diubah (jadi cadangan) dan skrip keluar dengan kode 1.
 """
 import argparse
@@ -16,19 +19,22 @@ import traceback
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import requests
 
-from fuzzy_karhutla import hitung_hari_tanpa_hujan, hitung_risiko
+from fuzzy_karhutla import hitung_hari_tanpa_hujan, hitung_skor, kelas_dari_skor
+from fwi import kondisi_awal, maju_sehari
 
 ROOT = Path(__file__).resolve().parent.parent
 GRID_CSV = ROOT / "data" / "grid_kaltim.csv"
 OUT_JSON = ROOT / "data" / "risiko.json"
+KONDISI_JSON = ROOT / "data" / "kondisi_fwi.json"
 
 URL = "https://api.open-meteo.com/v1/forecast"
 ZONA = "Asia/Makassar"  # WITA
 WITA = timezone(timedelta(hours=8))
-HARI_LALU = 92  # batas past_days Open-Meteo, dipakai buat menghitung hari tanpa hujan
+HARI_LALU = 92  # batas past_days Open-Meteo, dipakai buat menyambung FWI dan hari tanpa hujan
 HARI_TAMPIL_LALU = 3  # H-3 sampai H-1 (kondisi yang sudah terjadi)
 HARI_DEPAN = 8  # H sampai H+7 (prakiraan)
 JUMLAH_HARI_TAMPIL = HARI_TAMPIL_LALU + HARI_DEPAN  # 11 hari total (H-3 sampai H+7)
@@ -58,7 +64,7 @@ def muat_grid():
     if not GRID_CSV.exists():
         raise FileNotFoundError(f"{GRID_CSV} tidak ada")
     grid = pd.read_csv(GRID_CSV)
-    for kolom in ("id", "lat", "lon", "kabupaten"):
+    for kolom in ("id", "lat", "lon", "kabupaten", "kerawanan"):
         if kolom not in grid.columns:
             raise ValueError(f"kolom {kolom} tidak ada di grid_kaltim.csv")
     if len(grid) != JUMLAH_TITIK:
@@ -152,7 +158,7 @@ def ambil_semua(grid):
 
 
 def deret_titik(daily):
-    """Ubah 'daily' satu titik jadi DataFrame 11 hari (H-3 sampai H+7) lengkap dengan hari tanpa hujan."""
+    """Ubah 'daily' satu titik jadi DataFrame 100 hari lengkap dengan hari tanpa hujan."""
     tanggal = daily["time"]
     if len(tanggal) != TOTAL_HARI:
         raise ValueError(f"harus {TOTAL_HARI} hari, dapat {len(tanggal)}")
@@ -165,28 +171,71 @@ def deret_titik(daily):
     if not (selisih == pd.Timedelta(days=1)).all():
         raise ValueError("tanggal dari API tidak berurutan harian")
 
-    # hujan yang kosong di hari lalu paling awal dianggap 0 (kering)
-    df.loc[: AWAL_TAMPIL - 1, "hujan"] = df.loc[: AWAL_TAMPIL - 1, "hujan"].fillna(0.0)
-    tampil = df.iloc[AWAL_TAMPIL:]
-    if tampil[list(DAILY.values())].isna().any().any():
+    if df.iloc[AWAL_TAMPIL:][list(DAILY.values())].isna().any().any():
         raise ValueError("ada nilai kosong di hari yang ditampilkan (H-3 sampai H+7)")
 
-    df["hari_tanpa_hujan"] = hitung_hari_tanpa_hujan(df["hujan"].tolist())
-    return df.iloc[AWAL_TAMPIL:].reset_index(drop=True)
+    df["hari_tanpa_hujan"] = hitung_hari_tanpa_hujan(df["hujan"].fillna(0.0).tolist())
+    return df
+
+
+def muat_kondisi(tanggal, jumlah_titik):
+    """Kembalikan (kondisi, indeks hari pertama yang harus dihitung)."""
+    if KONDISI_JSON.exists():
+        with open(KONDISI_JSON, encoding="utf-8") as f:
+            simpan = json.load(f)
+        cocok = all(len(simpan[k]) == jumlah_titik for k in ("ffmc", "dmc", "dc"))
+        sebelum = str((pd.Timestamp(tanggal[0]) - pd.Timedelta(days=1)).date())
+        if cocok and simpan["tanggal"] == sebelum:
+            mulai = 0
+        elif cocok and simpan["tanggal"] in tanggal[:AWAL_TAMPIL]:
+            mulai = tanggal.index(simpan["tanggal"]) + 1
+        else:
+            mulai = None
+        if mulai is not None:
+            return {k: np.array(simpan[k], float) for k in ("ffmc", "dmc", "dc")}, mulai
+        print(f"PERINGATAN: kondisi FWI tanggal {simpan['tanggal']} tidak bisa disambung.")
+    print(f"FWI dihitung ulang dari nilai awal baku mulai {tanggal[0]}.")
+    return kondisi_awal(jumlah_titik), 0
+
+
+def hitung_deret_fwi(deret):
+    """Hitung FWI semua titik. Kembalikan (FWI [hari tampil x titik], kondisi pada H-4)."""
+    tanggal = deret[0]["tanggal"].tolist()
+    if any(d["tanggal"].tolist() != tanggal for d in deret):
+        raise ValueError("tanggal antar titik tidak sama")
+    cuaca = {v: np.column_stack([d[v].to_numpy() for d in deret]) for v in DAILY.values()}
+    kondisi, mulai = muat_kondisi(tanggal, len(deret))
+    simpan, fwi_tampil = None, []
+    if mulai == AWAL_TAMPIL:
+        simpan = kondisi
+
+    for hari in range(mulai, TOTAL_HARI):
+        s, l, a, h = (cuaca[v][hari] for v in ("suhu", "kelembapan", "angin", "hujan"))
+        kosong = np.isnan(s) | np.isnan(l) | np.isnan(a) | np.isnan(h)
+        baru, fwi = maju_sehari(kondisi, *(np.where(kosong, x, y) for x, y in ((25, s), (80, l), (5, a), (0, h))))
+        # titik yang cuacanya kosong memakai kondisi hari sebelumnya
+        kondisi = {k: np.where(kosong, kondisi[k], baru[k]) for k in baru}
+        if hari == AWAL_TAMPIL - 1:
+            simpan = kondisi
+        if hari >= AWAL_TAMPIL:
+            fwi_tampil.append(fwi)
+
+    catatan = {"tanggal": tanggal[AWAL_TAMPIL - 1], **{k: [round(float(x), 4) for x in simpan[k]] for k in simpan}}
+    return np.array(fwi_tampil), catatan
 
 
 def susun_tabel(grid, hasil_api):
+    deret = [deret_titik(d) for d in hasil_api]
+    fwi, catatan = hitung_deret_fwi(deret)
     potongan = []
-    for (_, titik), daily in zip(grid.iterrows(), hasil_api):
-        d = deret_titik(daily)
+    for urut, (_, titik) in enumerate(grid.iterrows()):
+        d = deret[urut].iloc[AWAL_TAMPIL:].reset_index(drop=True)
         d.insert(0, "id", int(titik["id"]))
+        d["fwi"] = fwi[:, urut]
+        d["skor_risiko"] = hitung_skor(d["fwi"], np.full(len(d), float(titik["kerawanan"])))
+        d["kelas_risiko"] = kelas_dari_skor(d["skor_risiko"])
         potongan.append(d)
-    tabel = pd.concat(potongan, ignore_index=True)
-
-    tanggal_per_titik = tabel.groupby("id")["tanggal"].apply(list)
-    if tanggal_per_titik.map(lambda x: x != tanggal_per_titik.iloc[0]).any():
-        raise ValueError("tanggal antar titik tidak sama")
-    return hitung_risiko(tabel)
+    return pd.concat(potongan, ignore_index=True), catatan
 
 
 def buat_json(grid, tabel):
@@ -205,12 +254,14 @@ def buat_json(grid, tabel):
                 "hujan": round(float(b["hujan"]), 1),
                 "angin": round(float(b["angin"]), 1),
                 "hari_tanpa_hujan": int(b["hari_tanpa_hujan"]),
+                "fwi": round(float(b["fwi"]), 1),
             })
         titik.append({
             "id": int(g["id"]),
             "lat": float(g["lat"]),
             "lon": float(g["lon"]),
             "kabupaten": g["kabupaten"],
+            "kerawanan": round(float(g["kerawanan"]) * 100, 1),
             "prakiraan": prakiraan,
         })
     return {
@@ -236,7 +287,7 @@ def validasi(data, jumlah_titik):
                 raise ValueError(f"titik {t['id']} {p['tanggal']}: skor {p['skor']} di luar 0 sampai 100")
             if not 0 <= p["kelembapan"] <= 100:
                 raise ValueError(f"titik {t['id']} {p['tanggal']}: kelembapan {p['kelembapan']} di luar 0 sampai 100")
-            if p["hujan"] < 0 or p["angin"] < 0 or p["hari_tanpa_hujan"] < 0:
+            if p["hujan"] < 0 or p["angin"] < 0 or p["hari_tanpa_hujan"] < 0 or p["fwi"] < 0:
                 raise ValueError(f"titik {t['id']} {p['tanggal']}: ada nilai negatif")
             if p["kelas"] not in KELAS_VALID:
                 raise ValueError(f"titik {t['id']} {p['tanggal']}: kelas {p['kelas']} tidak dikenal")
@@ -285,13 +336,13 @@ def main():
     try:
         grid = muat_grid()
         hasil_api = ambil_semua(grid)
-        tabel = susun_tabel(grid, hasil_api)
+        tabel, catatan = susun_tabel(grid, hasil_api)
         data = buat_json(grid, tabel)
         validasi(data, len(grid))
     except Exception as e:
         traceback.print_exc()
         print(f"GAGAL: {e}")
-        print("data/risiko.json yang lama tidak diubah.")
+        print("data/risiko.json dan data/kondisi_fwi.json yang lama tidak diubah.")
         durasi = time.time() - waktu_mulai
         print(f"Waktu proses: {format_durasi(durasi)}")
         return 1
@@ -303,7 +354,8 @@ def main():
         print(f"Waktu proses: {format_durasi(durasi)}")
         return 0
     tulis_atomik(data, OUT_JSON)
-    print(f"OK: {OUT_JSON} ditulis.")
+    tulis_atomik(catatan, KONDISI_JSON)
+    print(f"OK: {OUT_JSON} dan {KONDISI_JSON.name} ditulis (kondisi FWI tanggal {catatan['tanggal']}).")
     print(f"Waktu proses: {format_durasi(durasi)}")
     return 0
 
