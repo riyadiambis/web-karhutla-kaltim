@@ -34,7 +34,7 @@ KONDISI_JSON = ROOT / "data" / "kondisi_fwi.json"
 URL = "https://api.open-meteo.com/v1/forecast"
 ZONA = "Asia/Makassar"  # WITA
 WITA = timezone(timedelta(hours=8))
-HARI_LALU = 92  # batas past_days Open-Meteo, dipakai buat menyambung FWI dan hari tanpa hujan
+HARI_LALU = 92  # hari ke belakang, dipakai buat menyambung FWI dan hari tanpa hujan
 HARI_TAMPIL_LALU = 3  # H-3 sampai H-1 (kondisi yang sudah terjadi)
 HARI_DEPAN = 8  # H sampai H+7 (prakiraan)
 JUMLAH_HARI_TAMPIL = HARI_TAMPIL_LALU + HARI_DEPAN  # 11 hari total (H-3 sampai H+7)
@@ -74,15 +74,16 @@ def muat_grid():
     return grid
 
 
-def ambil_batch(lats, lons):
+def ambil_batch(lats, lons, hari_ini):
     """Ambil data satu kelompok titik. Kembalikan list isi 'daily' per titik."""
     params = {
         "latitude": ",".join(str(x) for x in lats),
         "longitude": ",".join(str(x) for x in lons),
         "daily": ",".join(DAILY.keys()),
         "timezone": ZONA,
-        "past_days": HARI_LALU,
-        "forecast_days": HARI_DEPAN,
+        # tanggal dikunci supaya semua batch sama walaupun proses melewati tengah malam
+        "start_date": str(hari_ini - timedelta(days=HARI_LALU)),
+        "end_date": str(hari_ini + timedelta(days=HARI_DEPAN - 1)),
     }
     jeda = 5
     isi = None
@@ -135,6 +136,7 @@ def ambil_batch(lats, lons):
 
 
 def ambil_semua(grid):
+    hari_ini = datetime.now(WITA).date()
     hasil = [None] * len(grid)
     kegagalan = []
     for mulai in range(0, len(grid), BATCH):
@@ -142,7 +144,7 @@ def ambil_semua(grid):
         akhir = mulai + len(potong) - 1
         print(f"Ambil titik {mulai} sampai {akhir} ...")
         try:
-            batch_data = ambil_batch(potong["lat"].tolist(), potong["lon"].tolist())
+            batch_data = ambil_batch(potong["lat"].tolist(), potong["lon"].tolist(), hari_ini)
             for idx_offset, d in enumerate(batch_data):
                 hasil[mulai + idx_offset] = d
         except Exception as e:
