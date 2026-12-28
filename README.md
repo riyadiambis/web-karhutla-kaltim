@@ -15,8 +15,9 @@ Web statis yang menyajikan sistem peringatan dini **risiko** kebakaran hutan dan
 - **Detail Cuaca Tiap Grid:** Klik atau sentuh kotak grid untuk menyorot area dan membuka modal berisi skor risiko (0–100), kelas risiko, suhu maksimum, kelembapan minimum, curah hujan, kecepatan angin, Fire Weather Index, dan riwayat titik panas.
 - **Ringkasan Wilayah & Tabel Kabupaten/Kota:** Menampilkan distribusi titik per kelas risiko, rekomendasi tindakan preventif sesuai kelas risiko tertinggi se-provinsi, serta tabel rekapitulasi rerata skor dan kelas puncak untuk setiap kabupaten/kota dengan fitur pencarian interaktif.
 - **Halaman Peta Risiko (`peta-risiko.html`):** Peta layar penuh dengan kontrol pilih tanggal, filter kelas bahaya (Rendah, Sedang, Tinggi, Sangat Tinggi), mode peta saja, dan panel detail cuaca tiap titik beserta tombol bagikan ke WhatsApp.
-- **Halaman Cara Kerja (`cara-kerja.html`) & 5 Halaman Detail Teknis:** Ringkasan alur 4 langkah, skala indeks bahaya 0 sampai 100, perbandingan batas kaku vs fuzzy bertahap, serta tautan ke 5 halaman detail teknis (`detail-data-masukan.html`, `detail-cara-menilai-tingkat.html`, `detail-sembilan-aturan.html`, `detail-contoh-hitungan.html`, `detail-hasil-uji-satelit.html`).
-- **Halaman Tentang (`tentang.html`):** Ringkasan hasil uji terhadap titik panas satelit NASA FIRMS (2023 sampai 2026), grafik titik panas per kelas, metrik utama, keterbatasan operasional, tim pengembang, dan tautan repositori.
+- **Halaman Cara Kerja (`cara-kerja.html`) & 4 Halaman Rincian:** Ringkasan alur 4 langkah, skala indeks bahaya 0 sampai 100, perbandingan batas kaku vs fuzzy bertahap, serta tautan ke 4 halaman rincian (`detail-data-masukan.html`, `detail-cara-menilai-tingkat.html`, `detail-sembilan-aturan.html`, `detail-contoh-hitungan.html`).
+- **Halaman Hasil Uji (`hasil-uji.html`):** Angka utama dan grafik uji terhadap titik panas satelit NASA FIRMS (2023 sampai 2026), dengan rincian metode dan keterbatasan yang bisa dibuka.
+- **Halaman Tentang (`tentang.html`):** Batasan sistem, tim pengembang, dan tautan repositori.
 
 ---
 
@@ -46,20 +47,20 @@ Batas dan kerawanan lokasi disusun dari data 2019 sampai 2022, lalu diuji terhad
 web-karhutla-kaltim/
 ├── index.html                        # Beranda (peta utama, status tertinggi, ringkasan, tren 7 hari, anjuran)
 ├── peta-risiko.html                  # Peta risiko layar penuh dengan filter kelas bahaya dan panel detail
-├── cara-kerja.html                   # Ringkasan alur kerja metode fuzzy dan navigasi ke 5 halaman detail
-├── tentang.html                      # Ringkasan kredibilitas validasi, keterbatasan, dan tim pengembang
+├── cara-kerja.html                   # Ringkasan alur kerja metode fuzzy dan navigasi ke 4 halaman rincian
+├── tentang.html                      # Batasan sistem dan tim pengembang
 ├── detail-data-masukan.html          # Detail teknis 1: cuaca harian, FWI, dan kerawanan lokasi
 ├── detail-cara-menilai-tingkat.html  # Detail teknis 2: fungsi keanggotaan, batas persentil, inferensi Mamdani
 ├── detail-sembilan-aturan.html       # Detail teknis 3: tabel 9 aturan JIKA-MAKA
-├── detail-lima-data-cuaca.html, detail-45-aturan.html  # Pengalihan dari alamat lama
+├── detail-lima-data-cuaca.html, detail-45-aturan.html, detail-hasil-uji-satelit.html  # Pengalihan dari alamat lama
 ├── detail-contoh-hitungan.html       # Detail teknis 4: dua contoh hitungan langkah demi langkah
-├── detail-hasil-uji-satelit.html     # Detail teknis 5: grafik dan metrik lengkap uji titik panas NASA FIRMS
+├── hasil-uji.html                    # Halaman menu Hasil Uji: grafik dan metrik lengkap uji titik panas NASA FIRMS
 ├── pratinjau.html                    # Halaman acuan data lokal untuk verifikasi cepat
 ├── css/
 │   ├── tema.css                      # Tema bersama semua halaman (putih, navy, mint, jingga)
 │   ├── beranda.css                   # Beranda: kartu utama, wajah tiap hari, anjuran, peringkat wilayah, peta
 │   ├── gaya.css                      # Desain antarmuka utama, peta, beranda, dan responsivitas
-│   └── artikel.css                   # Gaya khusus halaman Cara Kerja, Tentang, dan 5 halaman detail teknis
+│   └── artikel.css                   # Gaya khusus halaman Cara Kerja, Tentang, dan 4 halaman rincian
 ├── js/
 │   ├── peta.js                       # Logika peta Leaflet, interaksi grid, tombol tanggal, filter, dan panel detail
 │   ├── tabel.js                      # Status utama, distribusi kelas, grafik tren 7 hari, rekap wilayah, dan anjuran

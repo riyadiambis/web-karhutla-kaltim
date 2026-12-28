@@ -1,7 +1,7 @@
 /* Pengalihan tautan hash lama ke halaman yang sekarang */
 (function () {
   "use strict";
-  var UJI = "detail-hasil-uji-satelit.html", TINGKAT = "detail-cara-menilai-tingkat.html", DATA = "detail-data-masukan.html";
+  var UJI = "hasil-uji.html", TINGKAT = "detail-cara-menilai-tingkat.html", DATA = "detail-data-masukan.html";
   var tujuan = {
     "#variabel": DATA + "#variabel", "#istilah": DATA + "#istilah",
     "#keanggotaan": TINGKAT + "#keanggotaan", "#kenapa": TINGKAT + "#kenapa", "#inferensi": TINGKAT + "#inferensi",
